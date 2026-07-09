@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Cieszyn 2026/27 Work Program — Horizon Petroleum</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.47.0/tabler-icons.min.css">
+<style>
+:root{
+  --font-sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  --color-text-primary:#1a1a18;--color-text-secondary:#6b6b68;
+  --color-text-danger:#b91c1c;--color-text-info:#1d4ed8;
+  --color-bg:#ffffff;--color-bg-sec:#f8f7f4;
+  --color-bg-danger:#fef2f2;--color-bg-info:#eff6ff;
+  --color-border:#e2e1db;--color-border-t:#eeede8;
+  --radius:6px;--radius-lg:10px;
+  --accent:#1a5c3a;--accent-hover:#134a2e;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font-sans);color:var(--color-text-primary);background:#fff;padding:0 1rem}
+.app{max-width:1100px;margin:0 auto;padding:1.5rem 0}
+.auth-screen{display:flex;align-items:center;justify-content:center;min-height:100vh}
+.auth-card{background:#fff;border:0.5px solid var(--color-border);border-radius:var(--radius-lg);padding:2rem;width:340px;text-align:center;box-shadow:0 4px 24px rgba(0,0,0,.07)}
+.auth-logo{width:48px;height:48px;background:var(--accent);border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:500;line-height:1.2;margin:0 auto 1.25rem}
+.auth-card h1{font-size:16px;font-weight:500;margin-bottom:4px}
+.auth-card p{font-size:12px;color:var(--color-text-secondary);margin-bottom:1.5rem}
+.auth-card input{width:100%;height:38px;font-size:14px;padding:0 12px;border:0.5px solid var(--color-border);border-radius:var(--radius);background:#fff;color:var(--color-text-primary);font-family:var(--font-sans);margin-bottom:10px}
+.auth-card input:focus{outline:none;border-color:var(--accent)}
+.auth-btn{width:100%;height:38px;background:var(--accent);color:#fff;border:none;border-radius:var(--radius);font-size:14px;font-weight:500;cursor:pointer;font-family:var(--font-sans)}
+.auth-btn:hover{background:var(--accent-hover)}
+.auth-error{font-size:12px;color:var(--color-text-danger);margin-top:8px;min-height:18px}
+#appScreen{display:none}
+.header{display:flex;align-items:center;gap:12px;margin-bottom:1.25rem;padding-bottom:1rem;border-bottom:0.5px solid var(--color-border-t);flex-wrap:wrap}
+.logo{width:36px;height:36px;background:var(--accent);border-radius:6px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:10px;font-weight:500;line-height:1.2;text-align:center;flex-shrink:0}
+.header-text h1{font-size:17px;font-weight:500}
+.header-text p{font-size:12px;color:var(--color-text-secondary);margin-top:1px}
+.header-right{margin-left:auto;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.save-indicator{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--color-text-secondary);white-space:nowrap}
+.save-dot{width:7px;height:7px;border-radius:50%;background:#888;flex-shrink:0;transition:background .3s}
+.save-dot.saving{background:#ef9f27}.save-dot.saved{background:#639922}.save-dot.error{background:#e24b4a}
+.user-chip{display:flex;align-items:center;gap:5px;font-size:12px;background:var(--color-bg-sec);border:0.5px solid var(--color-border);border-radius:20px;padding:3px 10px;color:var(--color-text-secondary)}
+.tabs{display:flex;gap:2px;margin-bottom:1.25rem;border-bottom:0.5px solid var(--color-border-t);overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tab-btn{height:34px;padding:0 14px;font-size:13px;border:none;background:transparent;color:var(--color-text-secondary);cursor:pointer;font-family:var(--font-sans);border-bottom:2px solid transparent;margin-bottom:-0.5px;display:flex;align-items:center;gap:6px;white-space:nowrap;flex-shrink:0}
+.tab-btn:hover{color:var(--color-text-primary)}
+.tab-btn.active{color:var(--accent);border-bottom-color:var(--accent);font-weight:500}
+.tab-panel{display:none}.tab-panel.active{display:block}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:1.5rem}
+.stat{background:var(--color-bg-sec);border-radius:var(--radius);padding:12px 14px}
+.stat-label{font-size:11px;color:var(--color-text-secondary);margin-bottom:4px}
+.stat-value{font-size:20px;font-weight:500}
+.stat-sub{font-size:11px;color:var(--color-text-secondary);margin-top:2px}
+.toolbar{display:flex;gap:8px;margin-bottom:1rem;align-items:center;flex-wrap:wrap}
+select,input[type=text]{height:32px;font-size:13px;padding:0 10px;border:0.5px solid var(--color-border);border-radius:var(--radius);background:#fff;color:var(--color-text-primary)}
+.btn{height:32px;padding:0 14px;font-size:13px;border:0.5px solid var(--color-border);border-radius:var(--radius);background:#fff;color:var(--color-text-primary);cursor:pointer;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.btn:hover{background:var(--color-bg-sec)}
+.btn-primary{background:var(--accent);color:#fff;border-color:var(--accent)}.btn-primary:hover{background:var(--accent-hover)}
+.btn-sm{height:26px;padding:0 10px;font-size:12px}
+.phase{border:0.5px solid var(--color-border-t);border-radius:var(--radius-lg);margin-bottom:12px;overflow:hidden}
+.phase-header{display:flex;align-items:center;gap:8px;padding:10px 12px;background:var(--color-bg-sec);cursor:pointer;user-select:none}
+.phase-toggle{font-size:14px;color:var(--color-text-secondary);transition:transform .2s;width:16px;text-align:center;display:inline-block;flex-shrink:0}
+.phase-toggle.open{transform:rotate(90deg)}
+.phase-name{font-weight:500;font-size:14px;flex:1;min-width:0}
+.phase-meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.badge{font-size:11px;padding:2px 8px;border-radius:20px;font-weight:500}
+.badge-blue{background:#e6f1fb;color:#0c447c}.badge-green{background:#eaf3de;color:#27500a}
+.badge-red{background:#fcebeb;color:#791f1f}.badge-gray{background:#f1efe8;color:#444441}
+.badge-amber{background:#faeeda;color:#633806}
+.progress-bar{height:4px;background:var(--color-border-t);border-radius:2px;width:70px;overflow:hidden;flex-shrink:0}
+.progress-fill{height:100%;background:var(--accent);border-radius:2px;transition:width .3s}
+.phase-body{display:none;border-top:0.5px solid var(--color-border-t)}
+.phase-body.open{display:block}
+.table-head{padding:7px 12px;display:grid;grid-template-columns:18px 24px 1fr 110px 130px 95px 65px 75px;gap:8px;font-size:11px;color:var(--color-text-secondary);font-weight:500;border-bottom:0.5px solid var(--color-border);background:var(--color-bg-sec)}
+.task-row{padding:9px 12px;border-bottom:0.5px solid var(--color-border-t);display:grid;grid-template-columns:18px 24px 1fr 110px 130px 95px 65px 75px;gap:8px;align-items:center;font-size:13px}
+.task-row.sub{padding-left:38px;background:var(--color-bg-sec)}
+.task-row.regulatory{border-left:3px solid #b45309}
+.task-row.sub.regulatory{border-left:3px solid #b45309}
+.task-row:last-child{border-bottom:none}
+.task-name-cell{cursor:pointer;display:flex;align-items:center;gap:4px}
+.task-name-cell:hover .task-name-text{text-decoration:underline;color:var(--accent)}
+.task-check{width:16px;height:16px;border:1.5px solid var(--color-border);border-radius:3px;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.task-check.done{background:var(--accent);border-color:var(--accent);color:#fff;font-size:11px}
+.owner-pill{display:inline-flex;align-items:center;gap:4px;font-size:11px;background:var(--color-bg-info);color:var(--color-text-info);border-radius:20px;padding:2px 8px;max-width:108px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dep-pill{display:inline-flex;align-items:center;gap:3px;font-size:10px;background:var(--color-bg-sec);color:var(--color-text-secondary);border:0.5px solid var(--color-border);border-radius:20px;padding:1px 6px;margin:1px;white-space:nowrap}
+.action-btn{width:24px;height:24px;border:none;background:transparent;cursor:pointer;color:var(--color-text-secondary);display:inline-flex;align-items:center;justify-content:center;border-radius:4px;font-size:15px;padding:0}
+.action-btn:hover{background:var(--color-border-t);color:var(--color-text-primary)}
+.add-row{padding:7px 12px;display:flex;align-items:center;gap:6px;font-size:12px;color:var(--color-text-secondary);cursor:pointer;border-top:0.5px dashed var(--color-border-t)}
+.add-row:hover{color:var(--accent);background:var(--color-bg-sec)}
+.comment-count{font-size:10px;color:var(--color-text-secondary);display:inline-flex;align-items:center;gap:2px;margin-left:3px}
+.drag-handle{cursor:grab;color:var(--color-border);padding:0 2px;display:inline-flex;align-items:center;font-size:15px;flex-shrink:0;touch-action:none;user-select:none}
+.drag-handle:hover{color:var(--color-text-secondary)}
+.drag-handle:active{cursor:grabbing}
+.dragging{opacity:.35!important}
+.drag-over-top{box-shadow:inset 0 2px 0 0 var(--accent)!important}
+.drag-over-bottom{box-shadow:inset 0 -2px 0 0 var(--accent)!important}
+#detailPanel{position:fixed;top:0;right:-420px;width:400px;height:100vh;background:#fff;border-left:0.5px solid var(--color-border);z-index:200;display:flex;flex-direction:column;transition:right .25s ease;box-shadow:-4px 0 20px rgba(0,0,0,.08)}
+#detailPanel.open{right:0}
+.dp-header{padding:14px 16px;border-bottom:0.5px solid var(--color-border-t);display:flex;align-items:flex-start;gap:10px}
+.dp-title{font-size:14px;font-weight:500;flex:1;line-height:1.4}
+.dp-close{border:none;background:none;cursor:pointer;color:var(--color-text-secondary);font-size:18px;padding:0;display:flex;align-items:center;flex-shrink:0}
+.dp-close:hover{color:var(--color-text-primary)}
+.dp-meta{padding:12px 16px;border-bottom:0.5px solid var(--color-border-t);display:flex;flex-wrap:wrap;gap:8px}
+.dp-meta-item{display:flex;flex-direction:column;gap:2px;min-width:80px}
+.dp-meta-label{font-size:10px;color:var(--color-text-secondary);text-transform:uppercase;letter-spacing:.04em}
+.dp-meta-value{font-size:12px}
+.dp-notes{padding:10px 16px;border-bottom:0.5px solid var(--color-border-t);font-size:12px;color:var(--color-text-secondary);font-style:italic;line-height:1.5}
+.dp-comments{flex:1;overflow-y:auto;padding:12px 16px;display:flex;flex-direction:column;gap:8px}
+.dp-comments-title{font-size:12px;font-weight:500;color:var(--color-text-secondary);margin-bottom:4px}
+.comment-item{background:var(--color-bg-sec);border-radius:var(--radius);padding:8px 10px}
+.comment-author{font-size:11px;font-weight:500}
+.comment-time{font-size:10px;color:var(--color-text-secondary);margin-left:6px}
+.comment-text{font-size:12px;margin-top:3px;line-height:1.4}
+.dp-compose{padding:12px 16px;border-top:0.5px solid var(--color-border-t);display:flex;flex-direction:column;gap:8px}
+.dp-compose textarea{width:100%;height:64px;font-size:13px;padding:8px 10px;border:0.5px solid var(--color-border);border-radius:var(--radius);font-family:var(--font-sans);resize:none}
+.dp-compose textarea:focus{outline:none;border-color:var(--accent)}
+.dp-compose-footer{display:flex;justify-content:flex-end}
+.activity-list{display:flex;flex-direction:column}
+.activity-item{display:flex;gap:10px;padding:10px 0;border-bottom:0.5px solid var(--color-border-t);align-items:flex-start}
+.activity-item:last-child{border-bottom:none}
+.activity-dot{width:8px;height:8px;border-radius:50%;background:var(--accent);flex-shrink:0;margin-top:4px}
+.activity-dot.comment{background:#639922}.activity-dot.delete{background:#e24b4a}.activity-dot.status{background:#ef9f27}
+.activity-body{flex:1;min-width:0}
+.activity-text{font-size:13px;line-height:1.4}
+.activity-meta{font-size:11px;color:var(--color-text-secondary);margin-top:2px}
+.activity-empty{padding:3rem 0;text-align:center;color:var(--color-text-secondary);font-size:14px}
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:300;align-items:center;justify-content:center;padding:1rem}
+.modal-overlay.open{display:flex}
+.modal{background:#fff;border-radius:var(--radius-lg);border:0.5px solid var(--color-border);padding:1.25rem;width:480px;max-width:100%;max-height:90vh;overflow-y:auto}
+.modal h2{font-size:15px;font-weight:500;margin-bottom:1rem}
+.form-row{margin-bottom:12px}
+.form-row label{display:block;font-size:12px;color:var(--color-text-secondary);margin-bottom:4px}
+.form-row input,.form-row select,.form-row textarea{width:100%;height:34px;font-size:13px;padding:0 10px;border:0.5px solid var(--color-border);border-radius:var(--radius);background:#fff;color:var(--color-text-primary);font-family:var(--font-sans)}
+.form-row textarea{height:64px;padding:8px 10px;resize:vertical}
+.form-row-2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.modal-footer{display:flex;gap:8px;justify-content:flex-end;margin-top:1rem}
+.dep-list{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px;min-height:24px}
+.dep-tag{display:inline-flex;align-items:center;gap:4px;font-size:11px;background:var(--color-bg-sec);border:0.5px solid var(--color-border);border-radius:20px;padding:2px 8px}
+.dep-tag button{border:none;background:none;cursor:pointer;color:var(--color-text-secondary);font-size:13px;padding:0;line-height:1;display:flex;align-items:center}
+.dep-add-row{display:grid;grid-template-columns:1fr auto auto;gap:6px;align-items:end;margin-top:6px}
+.warn-box{background:#faeeda;border:0.5px solid #f0c080;border-radius:var(--radius);padding:8px 10px;font-size:12px;color:#633806;margin-top:6px}
+.reg-note{background:#fef3c7;border:0.5px solid #fcd34d;border-radius:var(--radius);padding:8px 10px;font-size:12px;color:#92400e;margin-top:6px;display:flex;align-items:flex-start;gap:6px}
+.gantt-wrap{overflow-x:auto;padding-bottom:8px;position:relative}
+.gantt-row{display:grid;align-items:center;margin-bottom:2px}
+.gc-label{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-right:8px}
+.gc-label.phase-lbl{font-weight:500;font-size:13px}
+.gc-label.sub-lbl{padding-left:16px;color:var(--color-text-secondary);font-size:11px}
+.gc-label.cp-lbl{color:#c0392b;font-weight:500}
+.gc-bar-area{position:relative}
+.gc-bar{position:absolute;border-radius:3px;cursor:pointer;transition:opacity .15s}
+.gc-bar:hover{opacity:.75}
+.gc-phase-bar{background:var(--accent);opacity:.9;height:16px;top:3px}
+.gc-task-complete{background:#639922}.gc-task-progress{background:#EF9F27}
+.gc-task-notstarted{background:#378ADD}.gc-task-blocked{background:#E24B4A}
+.gc-task-regulatory{background:#b45309}.gc-task-critical{background:#c0392b}
+.gc-sub-bar{opacity:.75;height:11px;top:5px;border-radius:2px}
+.gc-today{position:absolute;top:0;bottom:0;width:1.5px;background:#E24B4A;opacity:.6;pointer-events:none;z-index:5}
+.gc-month-sep{position:absolute;top:0;bottom:0;width:.5px;background:var(--color-border-t);pointer-events:none}
+.gc-month-lbl{position:absolute;font-size:10px;color:var(--color-text-secondary);top:4px;white-space:nowrap}
+.gc-header-area{position:relative;height:24px}
+.gantt-legend{display:flex;gap:12px;flex-wrap:wrap;margin-top:10px}
+.leg-item{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--color-text-secondary)}
+.leg-dot{width:10px;height:10px;border-radius:2px;flex-shrink:0}
+.sw-lane{margin-bottom:10px;border:0.5px solid var(--color-border-t);border-radius:var(--radius-lg);overflow:hidden}
+.sw-lane-header{display:flex;align-items:center;gap:10px;padding:8px 12px;background:var(--color-bg-sec)}
+.sw-avatar{width:28px;height:28px;border-radius:50%;background:var(--color-bg-info);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:500;color:var(--color-text-info);flex-shrink:0}
+.sw-owner-name{font-size:13px;font-weight:500;flex:1}
+.sw-tasks{padding:8px 12px;display:flex;flex-wrap:wrap;gap:6px}
+.sw-task{border-radius:6px;padding:6px 10px;font-size:12px;display:flex;flex-direction:column;gap:2px;border:0.5px solid var(--color-border-t);background:#fff;min-width:130px;flex:1;max-width:200px;cursor:pointer}
+.sw-task:hover{border-color:var(--accent)}
+.sw-task-name{font-size:12px;line-height:1.3}
+.sw-task-phase{font-size:10px;color:var(--color-text-secondary)}
+.sw-task-footer{display:flex;align-items:center;justify-content:space-between;margin-top:3px}
+.sw-badge{font-size:10px;padding:1px 6px;border-radius:20px;font-weight:500}
+.sw-complete{background:#eaf3de;color:#27500a}.sw-progress{background:#faeeda;color:#633806}
+.sw-notstarted{background:#f1efe8;color:#444441}.sw-blocked{background:#fcebeb;color:#791f1f}
+.sw-date{font-size:10px;color:var(--color-text-secondary)}
+.sync-banner{font-size:12px;padding:8px 14px;background:var(--color-bg-info);color:var(--color-text-info);display:flex;align-items:center;gap:6px;border-radius:var(--radius);margin-bottom:12px;border:0.5px solid #bfdbfe}
+.loading-screen{padding:4rem 0;text-align:center;color:var(--color-text-secondary);font-size:14px}
+.reg-legend{display:flex;align-items:center;gap:6px;font-size:11px;color:#92400e;background:#fef3c7;border:0.5px solid #fcd34d;border-radius:var(--radius);padding:5px 10px;margin-bottom:10px}
+@media(max-width:640px){
+  body{padding:0 .5rem}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .table-head{display:none}
+  .task-row{grid-template-columns:18px 24px 1fr auto;gap:6px;padding:8px 10px}
+  .task-row .col-owner,.task-row .col-dates,.task-row .col-due,.task-row .col-status{display:none}
+  .task-row.sub{padding-left:28px}
+  .header-text p{display:none}
+  .tabs{gap:0}.tab-btn{padding:0 10px;font-size:12px}
+  #detailPanel{width:100%;right:-100%}
+  #detailPanel.open{right:0}
+}
+</style>
+</head>
+<body>
+<div class="auth-screen" id="loginScreen">
+  <div class="auth-card">
+    <div class="auth-logo">CZ<br>26/27</div>
+    <h1>Cieszyn 2026/27 Work Program</h1>
+    <p>Horizon Petroleum &nbsp;·&nbsp; Bielsko-Biała license</p>
+    <input type="password" id="passwordInput" placeholder="Enter password" onkeydown="if(event.key==='Enter')tryLogin()">
+    <button class="auth-btn" onclick="tryLogin()">Access project</button>
+    <div class="auth-error" id="loginError"></div>
+  </div>
+</div>
+<div class="auth-screen" id="nameScreen" style="display:none">
+  <div class="auth-card">
+    <div class="auth-logo">CZ<br>26/27</div>
+    <h1>Who are you?</h1>
+    <p>Your name appears on comments and activity entries.</p>
+    <input type="text" id="nameInput" placeholder="Your full name" onkeydown="if(event.key==='Enter')saveName()">
+    <button class="auth-btn" onclick="saveName()">Continue</button>
+    <div class="auth-error" id="nameError"></div>
+  </div>
+</div>
+<div id="appScreen">
+<div class="app">
+  <div class="header">
+    <div class="logo">CZ<br>26/27</div>
+    <div class="header-text">
+      <h1>Cieszyn 2026/27 Work Program</h1>
+      <p>Operator: Horizon Petroleum &nbsp;·&nbsp; License: Bielsko-Biała &nbsp;·&nbsp; Exploration &amp; Appraisal</p>
+    </div>
+    <div class="header-right">
+      <div class="user-chip"><i class="ti ti-user" style="font-size:12px"></i><span id="currentUserLabel"></span></div>
+      <div class="save-indicator"><div class="save-dot" id="saveDot"></div><span id="saveLabel">Connecting…</span></div>
+      <button class="btn btn-primary" onclick="openAddPhase()"><i class="ti ti-plus"></i> Add phase</button>
+    </div>
+  </div>
+  <div id="syncBanner" class="sync-banner" style="display:none"><i class="ti ti-refresh"></i><span>Changes synced from another user.</span></div>
+  <div class="stats">
+    <div class="stat"><div class="stat-label">Total tasks</div><div class="stat-value" id="st-total">—</div><div class="stat-sub">across all phases</div></div>
+    <div class="stat"><div class="stat-label">Completed</div><div class="stat-value" id="st-done">—</div><div class="stat-sub" id="st-pct">—</div></div>
+    <div class="stat"><div class="stat-label">In progress</div><div class="stat-value" id="st-progress">—</div><div class="stat-sub">active tasks</div></div>
+    <div class="stat"><div class="stat-label">Overdue</div><div class="stat-value" id="st-overdue" style="color:var(--color-text-danger)">—</div><div class="stat-sub">past due date</div></div>
+  </div>
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab('board',this)"><i class="ti ti-layout-list"></i> Board</button>
+    <button class="tab-btn" onclick="switchTab('gantt',this)"><i class="ti ti-chart-gantt"></i> Gantt</button>
+    <button class="tab-btn" onclick="switchTab('swimlane',this)"><i class="ti ti-columns"></i> By person</button>
+    <button class="tab-btn" onclick="switchTab('activity',this)"><i class="ti ti-history"></i> Activity</button>
+  </div>
+  <div class="tab-panel active" id="tab-board">
+    <div class="reg-legend"><i class="ti ti-gavel" style="font-size:13px"></i> Orange left border = regulatory submission / approval required under Polish Prawo geologiczne i górnicze (PGG)</div>
+    <div class="toolbar">
+      <input type="text" id="filterText" placeholder="Search tasks…" style="width:180px" oninput="renderBoard()">
+      <select id="filterStatus" onchange="renderBoard()">
+        <option value="">All statuses</option>
+        <option value="not started">Not started</option>
+        <option value="in progress">In progress</option>
+        <option value="complete">Complete</option>
+        <option value="blocked">Blocked</option>
+      </select>
+      <select id="filterOwner" onchange="renderBoard()"><option value="">All owners</option></select>
+    </div>
+    <div id="phasesContainer"><div class="loading-screen"><i class="ti ti-loader"></i> Loading…</div></div>
+  </div>
+  <div class="tab-panel" id="tab-gantt">
+    <div id="ganttContainer"><div class="loading-screen">Loading Gantt…</div></div>
+    <div class="gantt-legend">
+      <div class="leg-item"><div class="leg-dot" style="background:var(--accent)"></div>Phase</div>
+      <div class="leg-item"><div class="leg-dot" style="background:#639922"></div>Complete</div>
+      <div class="leg-item"><div class="leg-dot" style="background:#EF9F27"></div>In progress</div>
+      <div class="leg-item"><div class="leg-dot" style="background:#378ADD"></div>Not started</div>
+      <div class="leg-item"><div class="leg-dot" style="background:#b45309"></div>Regulatory</div>
+      <div class="leg-item"><div class="leg-dot" style="background:#c0392b"></div>Critical path</div>
+      <div class="leg-item"><svg width="32" height="12" style="overflow:visible"><defs><marker id="lgFS" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M1 1L7 4L1 7" fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-linecap="round"/></marker></defs><line x1="2" y1="6" x2="24" y2="6" stroke="var(--accent)" stroke-width="1.5" marker-end="url(#lgFS)"/></svg>Finish→Start</div>
+      <div class="leg-item"><svg width="32" height="12" style="overflow:visible"><defs><marker id="lgSS" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M1 1L7 4L1 7" fill="none" stroke="#378ADD" stroke-width="1.5" stroke-linecap="round"/></marker></defs><line x1="2" y1="6" x2="24" y2="6" stroke="#378ADD" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#lgSS)"/></svg>Start→Start</div>
+      <div class="leg-item"><div style="width:12px;height:2px;background:#E24B4A;opacity:.7"></div>Today</div>
+    </div>
+  </div>
+  <div class="tab-panel" id="tab-swimlane"><div id="swimlaneContainer"><div class="loading-screen">Loading…</div></div></div>
+  <div class="tab-panel" id="tab-activity"><div id="activityContainer"><div class="loading-screen">Loading activity…</div></div></div>
+</div>
+</div>
+<div id="detailPanel">
+  <div class="dp-header"><div class="dp-title" id="dpTitle">—</div><button class="dp-close" onclick="closeDetail()"><i class="ti ti-x"></i></button></div>
+  <div class="dp-meta" id="dpMeta"></div>
+  <div class="dp-notes" id="dpNotes" style="display:none"></div>
+  <div class="dp-comments" id="dpComments"><div class="dp-comments-title">Comments</div><div id="dpCommentsList"></div></div>
+  <div class="dp-compose">
+    <textarea id="dpCommentInput" placeholder="Add a comment…"></textarea>
+    <div class="dp-compose-footer"><button class="btn btn-primary btn-sm" onclick="postComment()"><i class="ti ti-send"></i> Post</button></div>
+  </div>
+</div>
+<div class="modal-overlay" id="phaseModal">
+  <div class="modal">
+    <h2 id="modalTitle">Add phase</h2>
+    <div class="form-row"><label>Phase name</label><input id="mPhaseName" type="text"></div>
+    <div class="form-row-2">
+      <div class="form-row"><label>Start date</label><input id="mPhaseStart" type="date"></div>
+      <div class="form-row"><label>End date</label><input id="mPhaseEnd" type="date"></div>
+    </div>
+    <div class="form-row"><label>Notes</label><textarea id="mPhaseNotes"></textarea></div>
+    <div class="form-row">
+      <label>Dependencies</label>
+      <div id="phaseDepList" class="dep-list"></div>
+      <div class="dep-add-row">
+        <select id="phaseDepSelect"><option value="">— select item —</option></select>
+        <select id="phaseDepType"><option value="FS">Finish→Start</option><option value="SS">Start→Start</option></select>
+        <button class="btn btn-sm" onclick="addDep('phase')"><i class="ti ti-plus"></i></button>
+      </div>
+      <div id="phaseDepWarn" class="warn-box" style="display:none"></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn" onclick="closeModal('phaseModal')">Cancel</button>
+      <button class="btn btn-primary" onclick="savePhase()">Save phase</button>
+    </div>
+  </div>
+</div>
+<div class="modal-overlay" id="taskModal">
+  <div class="modal">
+    <h2 id="taskModalTitle">Add task</h2>
+    <div class="form-row"><label>Task name</label><input id="mTaskName" type="text"></div>
+    <div class="form-row"><label>Responsible person</label><select id="mTaskOwner"><option value="">Unassigned</option></select></div>
+    <div class="form-row"><label>Or add new person</label><input id="mNewPerson" type="text" placeholder="Full name"></div>
+    <div class="form-row-2">
+      <div class="form-row"><label>Start date</label><input id="mTaskStart" type="date"></div>
+      <div class="form-row"><label>Due date</label><input id="mTaskDue" type="date"></div>
+    </div>
+    <div class="form-row"><label>Status</label>
+      <select id="mTaskStatus">
+        <option value="not started">Not started</option><option value="in progress">In progress</option>
+        <option value="complete">Complete</option><option value="blocked">Blocked</option>
+      </select>
+    </div>
+    <div class="form-row"><label>Notes</label><textarea id="mTaskNotes"></textarea></div>
+    <div class="form-row">
+      <label style="display:flex;align-items:center;gap:8px;cursor:pointer">
+        <input type="checkbox" id="mTaskRegulatory" style="width:auto;height:auto">
+        Regulatory submission / approval (PGG)
+      </label>
+      <div class="reg-note" id="regNote" style="display:none"><i class="ti ti-gavel" style="font-size:13px;flex-shrink:0"></i><span>This task will be highlighted as a regulatory item under Prawo geologiczne i górnicze.</span></div>
+    </div>
+    <div class="form-row">
+      <label>Dependencies</label>
+      <div id="taskDepList" class="dep-list"></div>
+      <div class="dep-add-row">
+        <select id="taskDepSelect"><option value="">— select item —</option></select>
+        <select id="taskDepType"><option value="FS">Finish→Start</option><option value="SS">Start→Start</option></select>
+        <button class="btn btn-sm" onclick="addDep('task')"><i class="ti ti-plus"></i></button>
+      </div>
+      <div id="taskDepWarn" class="warn-box" style="display:none"></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn" onclick="closeModal('taskModal')">Cancel</button>
+      <button class="btn btn-primary" onclick="saveTask()">Save task</button>
+    </div>
+  </div>
+</div>
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
+<script>
+const PASS_HASH="cf97157049f42ac2c903946cef367f37a132ec35cc342f4226d7f23989df3195";
+async function hashPw(pw){const e=new TextEncoder().encode(pw);const b=await crypto.subtle.digest("SHA-256",e);return Array.from(new Uint8Array(b)).map(x=>x.toString(16).padStart(2,"0")).join("")}
+async function tryLogin(){
+  const pw=document.getElementById("passwordInput").value;
+  if(await hashPw(pw)===PASS_HASH){
+    sessionStorage.setItem("czauth","1");
+    document.getElementById("loginScreen").style.display="none";
+    const n=sessionStorage.getItem("czname");
+    if(n){currentUser=n;showApp();}else{document.getElementById("nameScreen").style.display="flex";}
+  } else {
+    const e=document.getElementById("loginError");e.textContent="Incorrect password.";
+    document.getElementById("passwordInput").value="";setTimeout(()=>e.textContent="",3000);
+  }
+}
+function saveName(){
+  const raw=document.getElementById("nameInput").value.trim();
+  if(!raw){document.getElementById("nameError").textContent="Please enter your name.";return;}
+  const n=raw.split(/\s+/).map(w=>w.charAt(0).toUpperCase()+w.slice(1).toLowerCase()).join(" ");
+  sessionStorage.setItem("czname",n);currentUser=n;
+  document.getElementById("nameScreen").style.display="none";showApp();
+}
+window.addEventListener("DOMContentLoaded",()=>{
+  if(sessionStorage.getItem("czauth")==="1"){
+    const n=sessionStorage.getItem("czname");
+    if(n){currentUser=n;document.getElementById("loginScreen").style.display="none";showApp();}
+    else{document.getElementById("loginScreen").style.display="none";document.getElementById("nameScreen").style.display="flex";}
+  }
+});
+document.addEventListener("DOMContentLoaded",()=>{
+  document.getElementById("passwordInput").addEventListener("keydown",e=>{if(e.key==="Enter")tryLogin();});
+});
+
+const firebaseConfig={apiKey:"AIzaSyCRTRRrXNf4zQoh85pJUHxgywPQ8UPk7co",authDomain:"cieszyn-2026-27-program.firebaseapp.com",projectId:"cieszyn-2026-27-program",storageBucket:"cieszyn-2026-27-program.firebasestorage.app",messagingSenderId:"183575714500",appId:"1:183575714500:web:50d8427d56777e60190791"};
+firebase.initializeApp(firebaseConfig);
+const db=firebase.firestore();
+const projectDoc=db.collection("projects").doc("cieszyn2026");
+const activityCol=db.collection("activity");
+const commentsCol=db.collection("comments");
+
+let phases=[],people=[],nextId=9000;
+let currentUser="";
+let editingPhaseId=null,editingTaskCtx=null,saveTimer=null,isFirstLoad=true,appInitialised=false;
+let currentDeps={phase:[],task:[]};
+let detailItemId=null,commentListeners={};
+const commentCounts={};
+
+const DEFAULT_PHASES=[
+  {id:1,name:"Faza 1: Koncesja i ramy prawne (PGG)",start:"2026-01-01",end:"2026-06-30",notes:"Weryfikacja koncesji poszukiwawczej; użytkowanie górnicze; projekt robót geologicznych. Podstawa: PGG art. 21, 79-80.",open:true,deps:[],tasks:[
+    {id:101,name:"Weryfikacja ważności koncesji poszukiwawczej (art. 21 PGG)",owner:"",start:"2026-01-05",due:"2026-01-31",status:"not started",notes:"Sprawdzenie terminów i warunków koncesji wydanej przez Ministra Klimatu i Środowiska. Ewentualny wniosek o przedłużenie.",reg:true,deps:[],subs:[]},
+    {id:102,name:"Aktualizacja/zawarcie umowy o użytkowanie górnicze (art. 15-16 PGG)",owner:"",start:"2026-01-15",due:"2026-03-31",status:"not started",notes:"Umowa z Ministrem KiŚ jako reprezentantem Skarbu Państwa. Warunek konieczny do prowadzenia robót geologicznych.",reg:true,deps:[{id:101,type:"FS"}],subs:[
+      {id:1021,name:"Przygotowanie wniosku o użytkowanie górnicze",owner:"",start:"2026-01-15",due:"2026-02-15",status:"not started",notes:"",reg:true,deps:[]},
+      {id:1022,name:"Negocjacje z Ministerstwem i podpisanie umowy",owner:"",start:"2026-02-16",due:"2026-03-31",status:"not started",notes:"",reg:true,deps:[{id:1021,type:"FS"}]}
+    ]},
+    {id:103,name:"Projekt robót geologicznych — sejsmika 3D (art. 79-80 PGG)",owner:"",start:"2026-02-01",due:"2026-04-30",status:"not started",notes:"Projekt akwizycji 3D (~130 km²) do zatwierdzenia przez Ministra KiŚ.",reg:true,deps:[{id:101,type:"SS"}],subs:[
+      {id:1031,name:"Zebranie i przegląd danych otworowych — Cieszyn",owner:"",start:"2026-02-01",due:"2026-02-28",status:"not started",notes:"Wszystkie dane otworowe z CBDG i archiwów.",reg:false,deps:[]},
+      {id:1032,name:"Reprocessing 2D Cieszyn — selekcja linii",owner:"",start:"2026-02-15",due:"2026-03-15",status:"not started",notes:"Wybór linii do reprocesu wg harmonogramu.",reg:false,deps:[]},
+      {id:1033,name:"Reprocessing 2D — przetwarzanie",owner:"",start:"2026-03-16",due:"2026-04-30",status:"not started",notes:"",reg:false,deps:[{id:1032,type:"FS"}]},
+      {id:1034,name:"Złożenie projektu robót geologicznych do Ministra KiŚ",owner:"",start:"2026-04-01",due:"2026-04-30",status:"not started",notes:"Formalny wniosek o zatwierdzenie projektu.",reg:true,deps:[{id:1033,type:"SS"}]}
+    ]},
+    {id:104,name:"Zatwierdzenie projektu robót geologicznych — Sejsmika 3D",owner:"",start:"2026-05-01",due:"2026-06-30",status:"not started",notes:"Termin ustawowy: 30 dni (art. 80 PGG). W praktyce 2-3 miesiące. Warunek konieczny przed akwizycją.",reg:true,deps:[{id:103,type:"FS"}],subs:[]}
+  ]},
+  {id:2,name:"Faza 2: Ocena środowiskowa i pozwolenia sejsmiczne",start:"2026-01-01",end:"2026-09-30",notes:"Badania przyrodnicze, decyzja środowiskowa (RDOŚ), Plan Ruchu, zgłoszenia do starostów i gmin. Równolegle z Fazą 1.",open:true,deps:[],tasks:[
+    {id:201,name:"Inwentaryzacja przyrodnicza / Natura 2000 screening",owner:"",start:"2026-01-05",due:"2026-04-30",status:"not started",notes:"Obowiązkowa przed wnioskiem OOŚ. Obejmuje sezon wegetacyjny. Dotyczy obszarów w pobliżu Natura 2000.",reg:true,deps:[],subs:[
+      {id:2011,name:"Zlecenie inwentaryzacji przyrodniczej",owner:"",start:"2026-01-05",due:"2026-01-31",status:"not started",notes:"",reg:false,deps:[]},
+      {id:2012,name:"Badania terenowe fauna i flora (sezon wiosenny)",owner:"",start:"2026-02-01",due:"2026-04-15",status:"not started",notes:"Niezbędny sezon wiosenno-letni dla ptaków i roślinności.",reg:false,deps:[{id:2011,type:"FS"}]},
+      {id:2013,name:"Opracowanie raportu przyrodniczego",owner:"",start:"2026-04-16",due:"2026-04-30",status:"not started",notes:"",reg:false,deps:[{id:2012,type:"FS"}]}
+    ]},
+    {id:202,name:"Decyzja o środowiskowych uwarunkowaniach — sejsmika (art. 71 uOOŚ)",owner:"",start:"2026-05-01",due:"2026-09-30",status:"not started",notes:"Organ: RDOŚ Katowice. Czas: 6-18 miesięcy. Wymagana dla sejsmiki >1000m głębokości źródeł.",reg:true,deps:[{id:201,type:"FS"}],subs:[
+      {id:2021,name:"Przygotowanie Karty Informacyjnej Przedsięwzięcia (KIP)",owner:"",start:"2026-05-01",due:"2026-05-31",status:"not started",notes:"",reg:true,deps:[]},
+      {id:2022,name:"Złożenie wniosku do RDOŚ Katowice",owner:"",start:"2026-06-01",due:"2026-06-15",status:"not started",notes:"",reg:true,deps:[{id:2021,type:"FS"}]},
+      {id:2023,name:"Postępowanie RDOŚ — screening lub pełna OOŚ",owner:"",start:"2026-06-16",due:"2026-09-30",status:"not started",notes:"Możliwy udział społeczeństwa. Ryzyko opóźnienia.",reg:true,deps:[{id:2022,type:"FS"}]}
+    ]},
+    {id:203,name:"Ocena habitatowa Natura 2000 (jeśli wymagana przez RDOŚ)",owner:"",start:"2026-05-01",due:"2026-08-31",status:"not started",notes:"Odrębna procedura jeśli obszar 3D przecina obszary Natura 2000 (powiaty Cieszyn/Bielsko-Biała).",reg:true,deps:[{id:201,type:"FS"}],subs:[]},
+    {id:204,name:"Plan Ruchu Zakładu Górniczego — sejsmika MW (art. 108 PGG)",owner:"",start:"2026-06-01",due:"2026-08-31",status:"not started",notes:"Wymagany dla sejsmiki z materiałami wybuchowymi. Zatwierdza OUG Katowice.",reg:true,deps:[{id:104,type:"FS"}],subs:[
+      {id:2041,name:"Opracowanie Planu Ruchu — sejsmika MW",owner:"",start:"2026-06-01",due:"2026-07-15",status:"not started",notes:"",reg:true,deps:[]},
+      {id:2042,name:"Złożenie i zatwierdzenie przez OUG Katowice",owner:"",start:"2026-07-16",due:"2026-08-31",status:"not started",notes:"OUG Katowice — właściwy dla powiatu cieszyńskiego.",reg:true,deps:[{id:2041,type:"FS"}]}
+    ]},
+    {id:205,name:"Zgłoszenie prac geologicznych do starostów (art. 80a PGG)",owner:"",start:"2026-07-01",due:"2026-08-31",status:"not started",notes:"Zawiadomienie starostów powiatów Cieszyn i Bielsko-Biała. Min. 30 dni przed rozpoczęciem robót.",reg:true,deps:[{id:104,type:"FS"}],subs:[]},
+    {id:206,name:"Uzgodnienia z wójtami/burmistrzami gmin (art. 23 PGG)",owner:"",start:"2026-07-01",due:"2026-09-30",status:"not started",notes:"Uzgodnienia z gminami: Cieszyn, Skoczów, Goleszów, Hażlach i innymi wg zasięgu 3D.",reg:true,deps:[{id:205,type:"SS"}],subs:[]}
+  ]},
+  {id:3,name:"Faza 3: Projektowanie i przetarg — Sejsmika 3D Cieszyn",start:"2026-03-01",end:"2026-09-30",notes:"Modelowanie parametrów akwizycji 3D (~130 km²), scouting, GWP, przetarg na wykonawcę.",open:false,deps:[{id:1,type:"SS"}],tasks:[
+    {id:301,name:"Modelowanie i projektowanie 3D (parametry akwizycji)",owner:"",start:"2026-03-01",due:"2026-05-31",status:"not started",notes:"Rozstaw linii, gęstość punktów strzałowych i odbiorczych, konfiguracja patchwork. Uwzględnienie wyników reprocesu 2D.",reg:false,deps:[{id:1032,type:"SS"}],subs:[
+      {id:3011,name:"Integracja danych otworowych i mapowanie G&G",owner:"",start:"2026-03-01",due:"2026-04-15",status:"not started",notes:"Uzupełnienie brakujących danych otworowych z CBDG.",reg:false,deps:[]},
+      {id:3012,name:"Forward modelling — optymalizacja parametrów 3D",owner:"",start:"2026-04-16",due:"2026-05-31",status:"not started",notes:"",reg:false,deps:[{id:3011,type:"FS"}]}
+    ]},
+    {id:302,name:"Scouting terenowy — zasięg 3D Cieszyn",owner:"",start:"2026-05-01",due:"2026-07-31",status:"not started",notes:"Zwiad terenowy: dostęp do działek, lasy, zabudowania, cieki, drogi. Powiaty Cieszyn i Bielsko-Biała.",reg:false,deps:[{id:301,type:"SS"}],subs:[]},
+    {id:303,name:"GWP — zgody na wejście na grunty (wewnątrz bloku koncesyjnego)",owner:"",start:"2026-05-01",due:"2026-08-31",status:"not started",notes:"Geodetic Works Permit — zgody właścicieli gruntów lub decyzje administracyjne na dostęp.",reg:true,deps:[{id:302,type:"SS"}],subs:[]},
+    {id:304,name:"GWP — zgody na wejście na grunty (poza blokiem)",owner:"",start:"2026-06-01",due:"2026-09-30",status:"not started",notes:"Zgody dla gruntów przylegających poza obszarem koncesyjnym.",reg:true,deps:[{id:302,type:"SS"}],subs:[]},
+    {id:305,name:"Przetarg na wykonawcę sejsmicznego 3D",owner:"",start:"2026-06-01",due:"2026-08-31",status:"not started",notes:"Request for Bids, ocena ofert, negocjacje, podpisanie kontraktu.",reg:false,deps:[{id:301,type:"FS"}],subs:[
+      {id:3051,name:"Przygotowanie dokumentacji przetargowej (RFB) 3D",owner:"",start:"2026-06-01",due:"2026-06-30",status:"not started",notes:"",reg:false,deps:[]},
+      {id:3052,name:"Ogłoszenie przetargu i ocena ofert",owner:"",start:"2026-07-01",due:"2026-07-31",status:"not started",notes:"",reg:false,deps:[{id:3051,type:"FS"}]},
+      {id:3053,name:"Negocjacje i podpisanie kontraktu sejsmicznego 3D",owner:"",start:"2026-08-01",due:"2026-08-31",status:"not started",notes:"",reg:false,deps:[{id:3052,type:"FS"}]}
+    ]}
+  ]},
+  {id:4,name:"Faza 4: Sejsmika 2D Test Line — blok Bielsko-Biała",start:"2026-04-01",end:"2026-10-31",notes:"Linia testowa 2D w obrębie bloku BB — scouting, przetarg, akwizycja, przetwarzanie, interpretacja. Równolegle z projektowaniem 3D.",open:false,deps:[{id:2,type:"SS"}],tasks:[
+    {id:401,name:"Scouting trasy linii testowej 2D",owner:"",start:"2026-04-01",due:"2026-05-31",status:"not started",notes:"Zwiad terenowy wzdłuż planowanej trasy linii 2D.",reg:false,deps:[],subs:[]},
+    {id:402,name:"Przetarg na wykonawcę 2D",owner:"",start:"2026-05-01",due:"2026-06-30",status:"not started",notes:"Uproszczony przetarg dla linii testowej.",reg:false,deps:[{id:401,type:"FS"}],subs:[
+      {id:4021,name:"RFB i ocena ofert — 2D test line",owner:"",start:"2026-05-01",due:"2026-05-31",status:"not started",notes:"",reg:false,deps:[]},
+      {id:4022,name:"Podpisanie kontraktu 2D",owner:"",start:"2026-06-01",due:"2026-06-30",status:"not started",notes:"",reg:false,deps:[{id:4021,type:"FS"}]}
+    ]},
+    {id:403,name:"Pozwolenia terenowe 2D (w ramach proj. robót geologicznych)",owner:"",start:"2026-05-01",due:"2026-07-31",status:"not started",notes:"Pozwolenia na podstawie zatwierdzonego projektu robót geologicznych.",reg:true,deps:[{id:104,type:"FS"}],subs:[]},
+    {id:404,name:"Akwizycja sejsmiki 2D — test line",owner:"",start:"2026-07-01",due:"2026-08-31",status:"not started",notes:"Akwizycja danych 2D wzdłuż linii testowej blok BB.",reg:false,deps:[{id:402,type:"FS"},{id:403,type:"FS"}],subs:[]},
+    {id:405,name:"Przetwarzanie danych sejsmicznych 2D",owner:"",start:"2026-09-01",due:"2026-09-30",status:"not started",notes:"",reg:false,deps:[{id:404,type:"FS"}],subs:[]},
+    {id:406,name:"Interpretacja sejsmiki 2D — test line",owner:"",start:"2026-10-01",due:"2026-10-31",status:"not started",notes:"",reg:false,deps:[{id:405,type:"FS"}],subs:[]}
+  ]},
+  {id:5,name:"Faza 5: Akwizycja sejsmiczna 3D Cieszyn",start:"2026-09-01",end:"2027-02-28",notes:"Mobilizacja, akwizycja 3D (~130 km²), odszkodowania, raportowanie. Wymaga wszystkich pozwoleń z Faz 1-3.",open:false,deps:[{id:2,type:"FS"},{id:3,type:"FS"}],tasks:[
+    {id:501,name:"Mobilizacja wykonawcy i testy sprzętu",owner:"",start:"2026-09-01",due:"2026-09-30",status:"not started",notes:"Mobilizacja sprzętu, testy, kalibracje. Potwierdzenie gotowości przez OUG.",reg:false,deps:[{id:305,type:"FS"}],subs:[]},
+    {id:502,name:"Pomiary geodezyjne i wiercenia otworów MW",owner:"",start:"2026-09-15",due:"2026-10-31",status:"not started",notes:"Wytyczenie siatki punktów, wiercenia płytkich otworów pod materiały wybuchowe.",reg:false,deps:[{id:501,type:"SS"}],subs:[]},
+    {id:503,name:"Akwizycja sejsmiczna 3D Cieszyn",owner:"",start:"2026-10-01",due:"2026-12-31",status:"not started",notes:"Główna kampania akwizycji ~130 km². Czas zależny od warunków terenowych.",reg:false,deps:[{id:502,type:"SS"},{id:204,type:"FS"}],subs:[
+      {id:5031,name:"Akwizycja blok północny",owner:"",start:"2026-10-01",due:"2026-11-15",status:"not started",notes:"",reg:false,deps:[]},
+      {id:5032,name:"Akwizycja blok centralny",owner:"",start:"2026-11-01",due:"2026-12-15",status:"not started",notes:"",reg:false,deps:[{id:5031,type:"SS"}]},
+      {id:5033,name:"Akwizycja blok południowy",owner:"",start:"2026-11-15",due:"2026-12-31",status:"not started",notes:"",reg:false,deps:[{id:5032,type:"SS"}]}
+    ]},
+    {id:504,name:"Odszkodowania za szkody sejsmiczne (art. 149-152 PGG)",owner:"",start:"2026-10-01",due:"2027-02-28",status:"not started",notes:"Wypłata odszkodowań właścicielom gruntów za szkody wyrządzone pracami. Obowiązek z PGG.",reg:true,deps:[{id:503,type:"SS"}],subs:[]},
+    {id:505,name:"Kwartalne raporty postępu robót do Ministra KiŚ (art. 88 PGG)",owner:"",start:"2026-10-01",due:"2027-02-28",status:"not started",notes:"Obowiązkowe kwartalne sprawozdania z postępu prac geologicznych.",reg:true,deps:[{id:503,type:"SS"}],subs:[]}
+  ]},
+  {id:6,name:"Faza 6: Przetwarzanie i interpretacja sejsmiki 3D",start:"2027-01-01",end:"2027-06-30",notes:"Przetwarzanie danych 3D, migracja PSTM/PSDM, interpretacja strukturalna, rekomendacja lokalizacji otworu.",open:false,deps:[{id:5,type:"FS"}],tasks:[
+    {id:601,name:"Przetwarzanie wstępne danych 3D",owner:"",start:"2027-01-01",due:"2027-02-28",status:"not started",notes:"Demultiple, korekcja statyczna, filtracja. Dane z akwizycji.",reg:false,deps:[{id:503,type:"FS"}],subs:[]},
+    {id:602,name:"Migracja PSTM / PSDM",owner:"",start:"2027-02-01",due:"2027-04-30",status:"not started",notes:"Pre-Stack Time lub Depth Migration zależnie od struktury.",reg:false,deps:[{id:601,type:"FS"}],subs:[]},
+    {id:603,name:"Interpretacja reprocesu 2D Cieszyn",owner:"",start:"2027-01-01",due:"2027-02-28",status:"not started",notes:"Równolegle z przetwarzaniem 3D.",reg:false,deps:[{id:1033,type:"FS"}],subs:[]},
+    {id:604,name:"Interpretacja 3D — mapowanie strukturalne",owner:"",start:"2027-04-01",due:"2027-05-31",status:"not started",notes:"Mapowanie horyzontów, uskoki, struktury perspektywiczne.",reg:false,deps:[{id:602,type:"FS"}],subs:[]},
+    {id:605,name:"Integracja danych otworowych z sejsmiką 3D",owner:"",start:"2027-04-15",due:"2027-05-31",status:"not started",notes:"Korelacja sejsmiczna, analiza atrybutów, AVO.",reg:false,deps:[{id:604,type:"SS"}],subs:[]},
+    {id:606,name:"Rekomendacja lokalizacji otworu wiertniczego",owner:"",start:"2027-06-01",due:"2027-06-30",status:"not started",notes:"G&G drill location recommendation based on integrated 3D + well data.",reg:false,deps:[{id:604,type:"FS"},{id:605,type:"FS"}],subs:[]}
+  ]},
+  {id:7,name:"Faza 7: Dokumentacja geologiczna i zatwierdzenie",start:"2027-05-01",end:"2027-09-30",notes:"Dokumentacja geologiczna z prac sejsmicznych; złożenie do Ministra KiŚ; ewentualna DGI złoża. Art. 88-93 PGG.",open:false,deps:[{id:6,type:"FS"}],tasks:[
+    {id:701,name:"Sporządzenie dokumentacji geologicznej — sejsmika 3D (art. 88 PGG)",owner:"",start:"2027-05-01",due:"2027-07-31",status:"not started",notes:"Obowiązkowa po zakończeniu prac. Wyniki akwizycji, przetwarzania i interpretacji.",reg:true,deps:[{id:606,type:"FS"}],subs:[
+      {id:7011,name:"Przygotowanie części tekstowej dokumentacji",owner:"",start:"2027-05-01",due:"2027-06-30",status:"not started",notes:"",reg:false,deps:[]},
+      {id:7012,name:"Przygotowanie załączników graficznych i map",owner:"",start:"2027-06-01",due:"2027-07-15",status:"not started",notes:"",reg:false,deps:[{id:7011,type:"SS"}]},
+      {id:7013,name:"Recenzja wewnętrzna i korekta",owner:"",start:"2027-07-16",due:"2027-07-31",status:"not started",notes:"",reg:false,deps:[{id:7012,type:"FS"}]}
+    ]},
+    {id:702,name:"Złożenie dokumentacji geologicznej do Ministra KiŚ (art. 93 PGG)",owner:"",start:"2027-08-01",due:"2027-08-15",status:"not started",notes:"Formalny wniosek o zatwierdzenie dokumentacji geologicznej.",reg:true,deps:[{id:701,type:"FS"}],subs:[]},
+    {id:703,name:"Zatwierdzenie dokumentacji geologicznej przez Ministra KiŚ",owner:"",start:"2027-08-16",due:"2027-09-30",status:"not started",notes:"Termin: 30 dni, możliwe przedłużenie do 60 dni. Warunek konieczny przed DGI/koncesją wydobywczą.",reg:true,deps:[{id:702,type:"FS"}],subs:[]},
+    {id:704,name:"Sporządzenie DGI (jeśli odkrycie złoża — art. 89 PGG)",owner:"",start:"2027-09-01",due:"2027-09-30",status:"not started",notes:"Dokumentacja geologiczno-inwestycyjna złoża węglowodorów. Warunek wniosku o decyzję inwestycyjną lub koncesję wydobywczą.",reg:true,deps:[{id:703,type:"SS"}],subs:[]}
+  ]},
+  {id:8,name:"Faza 8: Pozwolenia wiertnicze i przygotowanie wiercenia",start:"2027-06-01",end:"2027-12-31",notes:"Wybór lokalizacji, decyzja środowiskowa dla wiercenia, projekt robót geologicznych otworu, przetarg na wiertnicę, civil works. Równolegle z Fazą 7.",open:false,deps:[{id:6,type:"FS"}],tasks:[
+    {id:801,name:"Wybór lokalizacji powierzchniowej otworu",owner:"",start:"2027-06-01",due:"2027-07-31",status:"not started",notes:"Na podstawie rekomendacji G&G: dostęp drogowy, odległości od zabudowań, ograniczenia środowiskowe.",reg:false,deps:[{id:606,type:"FS"}],subs:[]},
+    {id:802,name:"Decyzja środowiskowa dla wiercenia (art. 71 uOOŚ) — KRYTYCZNA",owner:"",start:"2027-06-01",due:"2027-10-31",status:"not started",notes:"Organ: RDOŚ Katowice. Czas: 6-12 miesięcy. Wymagana dla wierceń >1000m. Element krytycznej ścieżki.",reg:true,deps:[{id:801,type:"SS"}],subs:[
+      {id:8021,name:"Przygotowanie KIP / raportu OOŚ dla wiercenia",owner:"",start:"2027-06-01",due:"2027-07-31",status:"not started",notes:"Karta Informacyjna Przedsięwzięcia lub pełny raport OOŚ.",reg:true,deps:[]},
+      {id:8022,name:"Złożenie wniosku do RDOŚ Katowice",owner:"",start:"2027-08-01",due:"2027-08-15",status:"not started",notes:"",reg:true,deps:[{id:8021,type:"FS"}]},
+      {id:8023,name:"Postępowanie RDOŚ i uzyskanie decyzji środowiskowej",owner:"",start:"2027-08-16",due:"2027-10-31",status:"not started",notes:"Możliwy udział społeczeństwa i NGO. Ryzyko znacznego opóźnienia.",reg:true,deps:[{id:8022,type:"FS"}]}
+    ]},
+    {id:803,name:"Projekt robót geologicznych — otwór wiertniczy (art. 79 PGG)",owner:"",start:"2027-07-01",due:"2027-10-31",status:"not started",notes:"Projekt wiercenia: głębokość, profil geologiczny, rdzeniowanie, opróbowanie. Zatwierdza Minister KiŚ.",reg:true,deps:[{id:801,type:"FS"}],subs:[
+      {id:8031,name:"Projekt techniczny otworu (well design)",owner:"",start:"2027-07-01",due:"2027-08-31",status:"not started",notes:"Kolumny rur, cieżar płuczki, program cementowania, BOP.",reg:false,deps:[]},
+      {id:8032,name:"Złożenie projektu robót geologicznych do Ministra KiŚ",owner:"",start:"2027-09-01",due:"2027-09-15",status:"not started",notes:"",reg:true,deps:[{id:8031,type:"FS"}]},
+      {id:8033,name:"Zatwierdzenie projektu robót geologicznych — otwór",owner:"",start:"2027-09-16",due:"2027-10-31",status:"not started",notes:"Termin: 30 dni. Warunek konieczny przed spudowaniem.",reg:true,deps:[{id:8032,type:"FS"}]}
+    ]},
+    {id:804,name:"Dzierżawa gruntów pod pad wiertniczy i drogi dojazdowe",owner:"",start:"2027-07-01",due:"2027-09-30",status:"not started",notes:"Umowy dzierżawy z właścicielami działek pod wiertnicę i infrastrukturę.",reg:false,deps:[{id:801,type:"FS"}],subs:[]},
+    {id:805,name:"Plan Ruchu Zakładu Górniczego — wiercenie (art. 108 PGG)",owner:"",start:"2027-09-01",due:"2027-11-30",status:"not started",notes:"Zatwierdza OUG Katowice. Wymagany przed spudowaniem.",reg:true,deps:[{id:803,type:"FS"}],subs:[
+      {id:8051,name:"Opracowanie Planu Ruchu — wiercenie",owner:"",start:"2027-09-01",due:"2027-10-15",status:"not started",notes:"",reg:true,deps:[]},
+      {id:8052,name:"Złożenie i zatwierdzenie przez OUG Katowice",owner:"",start:"2027-10-16",due:"2027-11-30",status:"not started",notes:"",reg:true,deps:[{id:8051,type:"FS"}]}
+    ]},
+    {id:806,name:"Przetarg i wybór wiertnicy",owner:"",start:"2027-08-01",due:"2027-10-31",status:"not started",notes:"Specyfikacja techniczna, RFB, ocena ofert, kontrakt z wykonawcą wiertniczym.",reg:false,deps:[{id:803,type:"SS"}],subs:[
+      {id:8061,name:"Przygotowanie specyfikacji i RFB — rig",owner:"",start:"2027-08-01",due:"2027-08-31",status:"not started",notes:"",reg:false,deps:[]},
+      {id:8062,name:"Ocena ofert i wybór wykonawcy wiertniczego",owner:"",start:"2027-09-01",due:"2027-09-30",status:"not started",notes:"",reg:false,deps:[{id:8061,type:"FS"}]},
+      {id:8063,name:"Podpisanie kontraktu wiertniczego",owner:"",start:"2027-10-01",due:"2027-10-31",status:"not started",notes:"",reg:false,deps:[{id:8062,type:"FS"}]}
+    ]},
+    {id:807,name:"Civil works — pad wiertniczy i drogi dojazdowe",owner:"",start:"2027-10-01",due:"2027-12-15",status:"not started",notes:"Przygotowanie terenu, drogi, fundamenty, instalacje. Wymaga decyzji środowiskowej i pozwolenia budowlanego.",reg:false,deps:[{id:804,type:"FS"},{id:802,type:"FS"}],subs:[
+      {id:8071,name:"Zgłoszenie/pozwolenie na budowę obiektów tymczasowych",owner:"",start:"2027-10-01",due:"2027-10-31",status:"not started",notes:"Starostwo powiatowe — prawo budowlane.",reg:true,deps:[]},
+      {id:8072,name:"Budowa drogi dojazdowej i roboty ziemne",owner:"",start:"2027-11-01",due:"2027-12-01",status:"not started",notes:"",reg:false,deps:[{id:8071,type:"FS"}]},
+      {id:8073,name:"Budowa padu wiertniczego i fundamentów",owner:"",start:"2027-11-15",due:"2027-12-15",status:"not started",notes:"",reg:false,deps:[{id:8072,type:"SS"}]}
+    ]}
+  ]},
+  {id:9,name:"Faza 9: Wiercenie otworu poszukiwawczego Cieszyn-1",start:"2027-12-15",end:"2028-04-30",notes:"Spudowanie i wiercenie otworu poszukiwawczego. Termin orientacyjny — zależny od wyników Faz 6-8.",open:false,deps:[{id:7,type:"FS"},{id:8,type:"FS"}],tasks:[
+    {id:901,name:"Mobilizacja wiertnicy, rigging up i instalacja BOP",owner:"",start:"2027-12-15",due:"2027-12-31",status:"not started",notes:"Rig move-in, montaż głowicy i BOP. Inspekcja OUG przed spudowaniem.",reg:false,deps:[{id:807,type:"FS"},{id:806,type:"FS"}],subs:[]},
+    {id:902,name:"Zawiadomienie OUG o rozpoczęciu robót wiertniczych",owner:"",start:"2027-12-20",due:"2027-12-25",status:"not started",notes:"Obowiązkowe min. 7 dni przed spudowaniem (art. 108 ust. 4 PGG).",reg:true,deps:[{id:901,type:"SS"}],subs:[]},
+    {id:903,name:"SPUD — rozpoczęcie wiercenia Cieszyn-1",owner:"",start:"2028-01-01",due:"2028-01-01",status:"not started",notes:"Spudowanie otworu poszukiwawczego.",reg:false,deps:[{id:901,type:"FS"},{id:902,type:"FS"},{id:805,type:"FS"}],subs:[]},
+    {id:904,name:"Wiercenie interwału powierzchniowego + rury kierunkowe",owner:"",start:"2028-01-01",due:"2028-01-21",status:"not started",notes:"",reg:false,deps:[{id:903,type:"FS"}],subs:[]},
+    {id:905,name:"Wiercenie interwału pośredniego z rdzeniowaniem",owner:"",start:"2028-01-22",due:"2028-03-15",status:"not started",notes:"Rdzeniowanie interwałów perspektywicznych (miocen, karbon).",reg:false,deps:[{id:904,type:"FS"}],subs:[
+      {id:9051,name:"Rdzeniowanie — interwały perspektywiczne",owner:"",start:"2028-02-01",due:"2028-03-01",status:"not started",notes:"",reg:false,deps:[]},
+      {id:9052,name:"Dobowe raporty geologiczne do OUG Katowice",owner:"",start:"2028-01-22",due:"2028-03-15",status:"not started",notes:"Obowiązkowe dobowe raporty geologiczne podczas wiercenia.",reg:true,deps:[]}
+    ]},
+    {id:906,name:"Wiercenie do głębokości docelowej (TD)",owner:"",start:"2028-03-16",due:"2028-04-10",status:"not started",notes:"",reg:false,deps:[{id:905,type:"FS"}],subs:[]},
+    {id:907,name:"Karotaż i testy złożowe DST",owner:"",start:"2028-04-01",due:"2028-04-25",status:"not started",notes:"Wireline logging + Drill Stem Test.",reg:false,deps:[{id:906,type:"FS"}],subs:[
+      {id:9071,name:"Zgłoszenie testów złożowych do OUG",owner:"",start:"2028-04-01",due:"2028-04-05",status:"not started",notes:"Zawiadomienie OUG Katowice przed testami.",reg:true,deps:[]},
+      {id:9072,name:"Karotaż wiertniczy (wireline logging)",owner:"",start:"2028-04-05",due:"2028-04-15",status:"not started",notes:"Kompleksowy zestaw pomiarów.",reg:false,deps:[{id:9071,type:"FS"}]},
+      {id:9073,name:"Testy DST",owner:"",start:"2028-04-16",due:"2028-04-25",status:"not started",notes:"",reg:false,deps:[{id:9072,type:"FS"}]}
+    ]},
+    {id:908,name:"Likwidacja otworu lub zabezpieczenie do testów (art. 129 PGG)",owner:"",start:"2028-04-26",due:"2028-04-30",status:"not started",notes:"P&A jeśli suche; zabezpieczenie do EWT jeśli odkrycie. Wymóg PGG.",reg:true,deps:[{id:907,type:"FS"}],subs:[]}
+  ]},
+  {id:10,name:"Faza 10: Lachowice-7 — ponowne otwarcie i testy długotrwałe",start:"2026-06-01",end:"2027-03-31",notes:"Re-opening and long-term tests of L-7 well — wg harmonogramu xlsx. Równolegle z pracami sejsmicznymi.",open:false,deps:[],tasks:[
+    {id:1001,name:"Projekt robót geologicznych — testy L-7 (art. 79 PGG)",owner:"",start:"2026-06-01",due:"2026-07-31",status:"not started",notes:"Projekt prac geologicznych dla ponownego otwarcia i testów L-7. Zatwierdzenie przez Ministra KiŚ.",reg:true,deps:[],subs:[]},
+    {id:1002,name:"Zawiadomienie OUG o wznowieniu robót na L-7",owner:"",start:"2026-07-01",due:"2026-07-10",status:"not started",notes:"Zawiadomienie OUG Katowice min. 7 dni przed rozpoczęciem.",reg:true,deps:[{id:1001,type:"FS"}],subs:[]},
+    {id:1003,name:"Mobilizacja i ponowne otwarcie L-7",owner:"",start:"2026-07-11",due:"2026-08-15",status:"not started",notes:"Work-over — ponowne otwarcie otworu L-7.",reg:false,deps:[{id:1002,type:"FS"}],subs:[]},
+    {id:1004,name:"Karotaż uzupełniający w otworze L-7",owner:"",start:"2026-08-16",due:"2026-09-15",status:"not started",notes:"Uzupełniające pomiary geofizyczne w L-7.",reg:false,deps:[{id:1003,type:"FS"}],subs:[]},
+    {id:1005,name:"Extended Well Test (EWT) — Lachowice-7",owner:"",start:"2026-09-16",due:"2027-01-31",status:"not started",notes:"Długotrwałe testy złożowe L-7. Monitoring ciśnienia i pobór prób.",reg:false,deps:[{id:1004,type:"FS"}],subs:[
+      {id:10051,name:"Zgłoszenie EWT do OUG Katowice",owner:"",start:"2026-09-16",due:"2026-09-20",status:"not started",notes:"",reg:true,deps:[]},
+      {id:10052,name:"Monitoring i tygodniowe raporty EWT",owner:"",start:"2026-09-21",due:"2027-01-31",status:"not started",notes:"",reg:false,deps:[{id:10051,type:"FS"}]}
+    ]},
+    {id:1006,name:"Interpretacja wyników testów L-7",owner:"",start:"2027-02-01",due:"2027-03-31",status:"not started",notes:"Analiza PBU, identyfikacja złoża, rekomendacje dla dalszych prac.",reg:false,deps:[{id:1005,type:"FS"}],subs:[]}
+  ]}
+];
+
+function uid(){return ++nextId}
+function escH(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
+function setSaveStatus(s,t){document.getElementById("saveDot").className="save-dot "+s;document.getElementById("saveLabel").textContent=t}
+function fmtTime(ts){if(!ts)return "";const d=ts.toDate?ts.toDate():new Date(ts);return d.toLocaleDateString("pl-PL",{day:"numeric",month:"short",year:"numeric"})+" "+d.toLocaleTimeString("pl-PL",{hour:"2-digit",minute:"2-digit"});}
+function buildLookup(){const m={};phases.forEach(p=>{m[p.id]={item:p,type:"phase",label:p.name,start:p.start,end:p.end};p.tasks.forEach(t=>{m[t.id]={item:t,type:"task",label:t.name,start:t.start,end:t.due,phaseId:p.id};(t.subs||[]).forEach(s=>{m[s.id]={item:s,type:"sub",label:s.name,start:s.start,end:s.due,phaseId:p.id,taskId:t.id};});});});return m;}
+function getItemEnd(id){const m=buildLookup();const e=m[id];return e?e.end||e.start||"":" ";}
+function getItemStart(id){const m=buildLookup();const e=m[id];return e?e.start||"":" ";}
+function statusBadge(s){const cls={complete:"badge-green","in progress":"badge-amber","not started":"badge-gray",blocked:"badge-red"};return`<span class="badge ${cls[s]||"badge-gray"}">${s}</span>`;}
+function isOverdue(t){if(t.status==="complete")return false;if(!t.due)return false;return new Date(t.due)<new Date(new Date().toISOString().slice(0,10));}
+function clampDate(d,floor){if(!d||!floor)return d;return d<floor?floor:d;}
+async function logActivity(text,type="action"){try{await activityCol.add({text,type,user:currentUser,ts:firebase.firestore.FieldValue.serverTimestamp()});}catch(e){console.warn("Activity log failed",e);}}
+
+function showApp(){document.getElementById("appScreen").style.display="block";document.getElementById("currentUserLabel").textContent=currentUser;initApp();}
+function initApp(){
+  if(appInitialised)return;appInitialised=true;
+  projectDoc.onSnapshot(snap=>{
+    if(snap.exists){const data=snap.data();phases=data.phases||[];people=data.people||[];nextId=data.nextId||9000;
+      setSaveStatus("saved","Live — "+new Date().toLocaleTimeString());
+      if(!isFirstLoad){const b=document.getElementById("syncBanner");b.style.display="flex";setTimeout(()=>b.style.display="none",4000);}
+      isFirstLoad=false;renderAll();
+    } else {phases=JSON.parse(JSON.stringify(DEFAULT_PHASES));people=[];isFirstLoad=false;persistSave();}
+  },err=>{setSaveStatus("error","DB error");console.error(err);phases=JSON.parse(JSON.stringify(DEFAULT_PHASES));isFirstLoad=false;renderAll();});
+}
+async function persistSave(){setSaveStatus("saving","Saving…");try{await projectDoc.set({phases,people,nextId,updatedAt:firebase.firestore.FieldValue.serverTimestamp()});setSaveStatus("saved","Saved "+new Date().toLocaleTimeString());}catch(e){setSaveStatus("error","Save failed");console.error(e);}}
+function scheduleSave(){setSaveStatus("saving","Saving…");clearTimeout(saveTimer);saveTimer=setTimeout(persistSave,800);}
+function switchTab(name,btn){document.querySelectorAll(".tab-btn").forEach(b=>b.classList.remove("active"));document.querySelectorAll(".tab-panel").forEach(p=>p.classList.remove("active"));btn.classList.add("active");document.getElementById("tab-"+name).classList.add("active");if(name==="gantt")renderGantt();if(name==="swimlane")renderSwimlane();if(name==="activity")renderActivity();}
+function computeStats(){let total=0,done=0,prog=0,over=0;phases.forEach(p=>p.tasks.forEach(t=>{total++;if(t.status==="complete")done++;if(t.status==="in progress")prog++;if(isOverdue(t))over++;(t.subs||[]).forEach(s=>{total++;if(s.status==="complete")done++;if(s.status==="in progress")prog++;if(isOverdue(s))over++;});}));document.getElementById("st-total").textContent=total;document.getElementById("st-done").textContent=done;document.getElementById("st-pct").textContent=total?Math.round(done/total*100)+"% done":"0% done";document.getElementById("st-progress").textContent=prog;document.getElementById("st-overdue").textContent=over;}
+function phaseProgress(p){let t=0,d=0;p.tasks.forEach(k=>{t++;if(k.status==="complete")d++;(k.subs||[]).forEach(s=>{t++;if(s.status==="complete")d++;});});return t?Math.round(d/t*100):0;}
+function refreshOwnerFilter(){const sel=document.getElementById("filterOwner");const cur=sel.value;sel.innerHTML='<option value="">All owners</option>';people.forEach(p=>{const o=document.createElement("option");o.value=p;o.textContent=p;o.selected=p===cur;sel.appendChild(o);});}
+function renderAll(){computeStats();refreshOwnerFilter();renderBoard();}
+function loadCommentCounts(){commentsCol.get().then(snap=>{snap.forEach(doc=>{const d=doc.data();const id=String(d.itemId);commentCounts[id]=(commentCounts[id]||0)+1;});renderBoard();}).catch(()=>{});}
+function commentBadge(id){const n=commentCounts[String(id)]||0;return n>0?`<span class="comment-count"><i class="ti ti-message" style="font-size:10px"></i>${n}</span>`:""; }
+function depPills(deps){if(!deps||!deps.length)return "";const m=buildLookup();return deps.map(d=>{const e=m[d.id];if(!e)return "";const s=e.label.length>20?e.label.slice(0,18)+"…":e.label;return`<span class="dep-pill"><i class="ti ti-arrow-right" style="font-size:9px"></i>${escH(s)} <span style="opacity:.6">${d.type}</span></span>`;}).join("");}
+function taskVisible(t,ft,fs,fo){if(ft&&!(t.name.toLowerCase().includes(ft)||(t.owner||"").toLowerCase().includes(ft)))return false;if(fs&&t.status!==fs&&!(t.subs||[]).some(s=>s.status===fs))return false;if(fo&&t.owner!==fo&&!(t.subs||[]).some(s=>s.owner===fo))return false;return true;}
+function renderBoard(){const ft=(document.getElementById("filterText").value||"").toLowerCase();const fs=document.getElementById("filterStatus").value;const fo=document.getElementById("filterOwner").value;const c=document.getElementById("phasesContainer");c.innerHTML="";if(!phases.length){c.innerHTML='<div class="loading-screen">No phases yet.</div>';return;}phases.forEach(p=>c.appendChild(renderPhaseEl(p,ft,fs,fo)));}
+function renderPhaseEl(p,ft,fs,fo){const pct=phaseProgress(p);const vt=p.tasks.filter(t=>taskVisible(t,ft,fs,fo));const div=document.createElement("div");div.className="phase";div.dataset.phaseId=p.id;div.innerHTML=`<div class="phase-header" onclick="togglePhase(${p.id})"><span class="drag-handle" draggable="true" data-drag-phase="${p.id}" onclick="event.stopPropagation()"><i class="ti ti-grip-vertical"></i></span><i class="ti ti-chevron-right phase-toggle ${p.open?"open":""}"></i><span class="phase-name">${escH(p.name)}</span><div class="phase-meta"><span style="font-size:11px;color:var(--color-text-secondary)">${p.start||""} → ${p.end||""}</span><span class="badge badge-blue">${vt.length} tasks</span><div class="progress-bar"><div class="progress-fill" style="width:${pct}%"></div></div><span style="font-size:11px;color:var(--color-text-secondary);min-width:26px">${pct}%</span>${depPills(p.deps||[])}<button class="action-btn" onclick="event.stopPropagation();openAddTask(${p.id},null)"><i class="ti ti-plus"></i></button><button class="action-btn" onclick="event.stopPropagation();openEditPhase(${p.id})"><i class="ti ti-edit"></i></button><button class="action-btn" onclick="event.stopPropagation();deletePhase(${p.id})"><i class="ti ti-trash"></i></button></div></div><div class="phase-body ${p.open?"open":""}"><div class="table-head"><span></span><span></span><span>Task</span><span>Owner</span><span>Dates</span><span>Status</span><span>Due</span><span>Actions</span></div>${vt.map(t=>renderTaskRow(p.id,t)).join("")}<div class="add-row" onclick="openAddTask(${p.id},null)"><i class="ti ti-plus" style="font-size:13px"></i> Add task</div></div>`;return div;}
+function renderTaskRow(pid,t){const od=isOverdue(t);const subs=(t.subs||[]).map(s=>renderSubRow(pid,t.id,s)).join("");const regCls=t.reg?" regulatory":"";return`<div class="task-row${regCls}" data-pid="${pid}" data-tid="${t.id}" style="${od?"background:var(--color-bg-danger)":""}"><span class="drag-handle" draggable="true" data-drag-task="${t.id}" data-drag-pid="${pid}"><i class="ti ti-grip-vertical"></i></span><div class="task-check ${t.status==="complete"?"done":""}" onclick="toggleDone(${pid},${t.id},null)">${t.status==="complete"?'<i class="ti ti-check"></i>':""}</div><span class="task-name-cell" onclick="openDetail(${t.id})">${t.reg?'<i class="ti ti-gavel" style="font-size:11px;color:#b45309;flex-shrink:0"></i>':""}<span class="task-name-text" style="${t.status==="complete"?"text-decoration:line-through;color:var(--color-text-secondary)":""}">${escH(t.name)}</span>${commentBadge(t.id)}</span><span class="col-owner">${t.owner?`<span class="owner-pill"><i class="ti ti-user" style="font-size:10px"></i>${escH(t.owner)}</span>`:""}</span><span class="col-dates" style="font-size:11px;color:var(--color-text-secondary)">${t.start||""}${t.start&&t.due?"<br>":""}${t.due||""}</span><span class="col-status">${statusBadge(t.status)}</span><span class="col-due" style="font-size:11px;${od?"color:var(--color-text-danger);font-weight:500":""}">${t.due||""}</span><span style="display:flex;flex-wrap:wrap;gap:2px;align-items:center">${depPills(t.deps||[])}<button class="action-btn" onclick="openAddTask(${pid},${t.id})"><i class="ti ti-git-branch" style="font-size:13px"></i></button><button class="action-btn" onclick="openEditTask(${pid},${t.id},null)"><i class="ti ti-edit" style="font-size:13px"></i></button><button class="action-btn" onclick="deleteTask(${pid},${t.id},null)"><i class="ti ti-trash" style="font-size:13px"></i></button></span></div>${subs}`;}
+function renderSubRow(pid,tid,s){const od=isOverdue(s);const regCls=s.reg?" regulatory":"";return`<div class="task-row sub${regCls}" data-pid="${pid}" data-tid="${tid}" data-sid="${s.id}" style="${od?"background:#fff0f0":""}"><span class="drag-handle" draggable="true" data-drag-sub="${s.id}" data-drag-pid="${pid}" data-drag-tid="${tid}"><i class="ti ti-grip-vertical"></i></span><div class="task-check ${s.status==="complete"?"done":""}" onclick="toggleDone(${pid},${tid},${s.id})">${s.status==="complete"?'<i class="ti ti-check"></i>':""}</div><span class="task-name-cell" onclick="openDetail(${s.id})"><i class="ti ti-corner-down-right" style="font-size:11px;color:var(--color-text-secondary)"></i>${s.reg?'<i class="ti ti-gavel" style="font-size:11px;color:#b45309;flex-shrink:0"></i>':""}<span class="task-name-text" style="${s.status==="complete"?"text-decoration:line-through;color:var(--color-text-secondary)":""}">${escH(s.name)}</span>${commentBadge(s.id)}</span><span class="col-owner">${s.owner?`<span class="owner-pill"><i class="ti ti-user" style="font-size:10px"></i>${escH(s.owner)}</span>`:""}</span><span class="col-dates" style="font-size:11px;color:var(--color-text-secondary)">${s.start||""}${s.start&&s.due?"<br>":""}${s.due||""}</span><span class="col-status">${statusBadge(s.status)}</span><span class="col-due" style="font-size:11px;${od?"color:var(--color-text-danger);font-weight:500":""}">${s.due||""}</span><span style="display:flex;flex-wrap:wrap;gap:2px;align-items:center">${depPills(s.deps||[])}<button class="action-btn" onclick="openEditTask(${pid},${tid},${s.id})"><i class="ti ti-edit" style="font-size:13px"></i></button><button class="action-btn" onclick="deleteTask(${pid},${tid},${s.id})"><i class="ti ti-trash" style="font-size:13px"></i></button></span></div>`;}
+function togglePhase(id){const p=phases.find(x=>x.id===id);if(p){p.open=!p.open;scheduleSave();renderBoard();}}
+function toggleDone(pid,tid,sid){const p=phases.find(x=>x.id===pid);if(!p)return;const t=p.tasks.find(x=>x.id===tid);if(!t)return;if(sid){const s=(t.subs||[]).find(x=>x.id===sid);if(s){s.status=s.status==="complete"?"not started":"complete";logActivity(`${currentUser} marked "${s.name}" as ${s.status}`,"status");}}else{t.status=t.status==="complete"?"not started":"complete";logActivity(`${currentUser} marked "${t.name}" as ${t.status}`,"status");}scheduleSave();renderAll();}
+function deletePhase(id){if(!confirm("Delete this phase and all its tasks?"))return;const p=phases.find(x=>x.id===id);const name=p?p.name:"phase";phases=phases.filter(p=>p.id!==id);logActivity(`${currentUser} deleted phase "${name}"`,"delete");scheduleSave();renderAll();}
+function deleteTask(pid,tid,sid){const p=phases.find(x=>x.id===pid);if(!p)return;if(sid){const t=p.tasks.find(x=>x.id===tid);if(!t)return;const s=(t.subs||[]).find(x=>x.id===sid);const name=s?s.name:"sub-item";if(!confirm(`Delete sub-item "${name}"?`))return;t.subs=(t.subs||[]).filter(s=>s.id!==sid);logActivity(`${currentUser} deleted sub-item "${name}"`,"delete");}else{const t=p.tasks.find(x=>x.id===tid);const name=t?t.name:"task";if(!confirm(`Delete task "${name}"?${t&&t.subs&&t.subs.length?"\n\nThis will also delete "+t.subs.length+" sub-item(s).":""}`))return;p.tasks=p.tasks.filter(t=>t.id!==tid);logActivity(`${currentUser} deleted task "${name}"`,"delete");}scheduleSave();renderAll();}
+function openDetail(itemId){detailItemId=itemId;const m=buildLookup();const entry=m[itemId];if(!entry)return;const item=entry.item;document.getElementById("dpTitle").textContent=item.name;document.getElementById("dpMeta").innerHTML=`<div class="dp-meta-item"><div class="dp-meta-label">Status</div><div class="dp-meta-value">${item.status||"—"}</div></div><div class="dp-meta-item"><div class="dp-meta-label">Owner</div><div class="dp-meta-value">${item.owner||"Unassigned"}</div></div><div class="dp-meta-item"><div class="dp-meta-label">Start</div><div class="dp-meta-value">${item.start||"—"}</div></div><div class="dp-meta-item"><div class="dp-meta-label">Due</div><div class="dp-meta-value">${item.due||item.end||"—"}</div></div><div class="dp-meta-item"><div class="dp-meta-label">Type</div><div class="dp-meta-value" style="text-transform:capitalize">${entry.type}${item.reg?' <span style="background:#fef3c7;color:#92400e;border-radius:20px;padding:1px 6px;font-size:10px"><i class="ti ti-gavel" style="font-size:9px"></i> PGG</span>':''}</div></div>`;const notesEl=document.getElementById("dpNotes");if(item.notes){notesEl.style.display="block";notesEl.textContent=item.notes;}else notesEl.style.display="none";document.getElementById("dpCommentsList").innerHTML='<div style="font-size:12px;color:var(--color-text-secondary)">Loading…</div>';if(commentListeners[itemId])commentListeners[itemId]();const unsub=commentsCol.where("itemId","==",itemId).orderBy("ts","asc").onSnapshot(snap=>{const list=document.getElementById("dpCommentsList");if(!list)return;list.innerHTML="";if(snap.empty){list.innerHTML='<div style="font-size:12px;color:var(--color-text-secondary)">No comments yet.</div>';return;}snap.forEach(doc=>{const d=doc.data();const el=document.createElement("div");el.className="comment-item";el.innerHTML=`<div><span class="comment-author">${escH(d.author||"Unknown")}</span><span class="comment-time">${fmtTime(d.ts)}</span></div><div class="comment-text">${escH(d.text)}</div>`;list.appendChild(el);});commentCounts[String(itemId)]=snap.size;},err=>console.warn(err));commentListeners[itemId]=unsub;document.getElementById("dpCommentInput").value="";document.getElementById("detailPanel").classList.add("open");}
+function closeDetail(){document.getElementById("detailPanel").classList.remove("open");detailItemId=null;}
+async function postComment(){const text=document.getElementById("dpCommentInput").value.trim();if(!text||!detailItemId)return;const m=buildLookup();const entry=m[detailItemId];const itemName=entry?entry.label:"item";try{await commentsCol.add({itemId:detailItemId,text,author:currentUser,ts:firebase.firestore.FieldValue.serverTimestamp()});document.getElementById("dpCommentInput").value="";logActivity(`${currentUser} commented on "${itemName}"`,"comment");}catch(e){alert("Failed to post comment.");console.error(e);}}
+function renderActivity(){const c=document.getElementById("activityContainer");c.innerHTML='<div class="loading-screen"><i class="ti ti-loader"></i> Loading…</div>';activityCol.orderBy("ts","desc").limit(100).get().then(snap=>{c.innerHTML="";if(snap.empty){c.innerHTML='<div class="activity-empty">No activity recorded yet.</div>';return;}const list=document.createElement("div");list.className="activity-list";snap.forEach(doc=>{const d=doc.data();const item=document.createElement("div");item.className="activity-item";const dotClass=d.type==="comment"?"comment":d.type==="delete"?"delete":d.type==="status"?"status":"";item.innerHTML=`<div class="activity-dot ${dotClass}"></div><div class="activity-body"><div class="activity-text">${escH(d.text||"")}</div><div class="activity-meta">${fmtTime(d.ts)}</div></div>`;list.appendChild(item);});c.appendChild(list);}).catch(err=>{c.innerHTML='<div class="activity-empty">Could not load activity. Check Firestore indexes.</div>';console.error(err);});}
+function buildDepOptions(excludeId){const opts=[];phases.forEach(p=>{if(p.id!==excludeId)opts.push({value:p.id,label:"[Phase] "+p.name});p.tasks.forEach(t=>{if(t.id!==excludeId)opts.push({value:t.id,label:"  [Task] "+t.name});(t.subs||[]).forEach(s=>{if(s.id!==excludeId)opts.push({value:s.id,label:"    [Sub] "+s.name});});});});return opts;}
+function populateDepSelect(selId,excludeId){const sel=document.getElementById(selId);sel.innerHTML='<option value="">— select item —</option>';buildDepOptions(excludeId).forEach(o=>{const opt=document.createElement("option");opt.value=o.value;opt.textContent=o.label;sel.appendChild(opt);});}
+function renderDepList(listId,deps){const el=document.getElementById(listId);el.innerHTML="";const m=buildLookup();(deps||[]).forEach((d,i)=>{const entry=m[d.id];const label=entry?entry.label:"Unknown";const tag=document.createElement("span");tag.className="dep-tag";tag.innerHTML=`<i class="ti ti-arrow-right" style="font-size:10px"></i>${escH(label.length>24?label.slice(0,22)+"…":label)} <em style="font-size:10px;opacity:.6">${d.type}</em><button onclick="removeDep('${listId}',${i})"><i class="ti ti-x"></i></button>`;el.appendChild(tag);});}
+function addDep(ctx){const selId=ctx==="phase"?"phaseDepSelect":"taskDepSelect";const typeId=ctx==="phase"?"phaseDepType":"taskDepType";const listId=ctx==="phase"?"phaseDepList":"taskDepList";const warnId=ctx==="phase"?"phaseDepWarn":"taskDepWarn";const sel=document.getElementById(selId);const val=parseInt(sel.value);if(!val)return;const type=document.getElementById(typeId).value;if(currentDeps[ctx].some(d=>d.id===val)){alert("Already added.");return;}currentDeps[ctx].push({id:val,type});renderDepList(listId,currentDeps[ctx]);sel.value="";checkDepWarning(ctx,warnId);}
+function removeDep(listId,idx){const ctx=listId.startsWith("phase")?"phase":"task";currentDeps[ctx].splice(idx,1);renderDepList(listId,currentDeps[ctx]);checkDepWarning(ctx,listId.startsWith("phase")?"phaseDepWarn":"taskDepWarn");}
+function checkDepWarning(ctx,warnId){const startId=ctx==="phase"?"mPhaseStart":"mTaskStart";const start=document.getElementById(startId).value;const warn=document.getElementById(warnId);if(!start){warn.style.display="none";return;}const violations=[];currentDeps[ctx].forEach(d=>{const ref=d.type==="FS"?getItemEnd(d.id):getItemStart(d.id);if(ref&&start<ref){const m=buildLookup();const e=m[d.id];violations.push(`Start before ${d.type==="FS"?"end":"start"} of "${e?e.label:"item"}" (${ref})`);}}); if(violations.length){warn.style.display="block";warn.innerHTML="⚠ "+violations.join("<br>⚠ ");}else warn.style.display="none";}
+function openAddPhase(){editingPhaseId=null;currentDeps.phase=[];document.getElementById("modalTitle").textContent="Add phase";["mPhaseName","mPhaseStart","mPhaseEnd","mPhaseNotes"].forEach(id=>document.getElementById(id).value="");populateDepSelect("phaseDepSelect",null);renderDepList("phaseDepList",[]);document.getElementById("phaseDepWarn").style.display="none";openModal("phaseModal");}
+function openEditPhase(id){const p=phases.find(x=>x.id===id);if(!p)return;editingPhaseId=id;currentDeps.phase=JSON.parse(JSON.stringify(p.deps||[]));document.getElementById("modalTitle").textContent="Edit phase";document.getElementById("mPhaseName").value=p.name;document.getElementById("mPhaseStart").value=p.start||"";document.getElementById("mPhaseEnd").value=p.end||"";document.getElementById("mPhaseNotes").value=p.notes||"";populateDepSelect("phaseDepSelect",id);renderDepList("phaseDepList",currentDeps.phase);document.getElementById("phaseDepWarn").style.display="none";openModal("phaseModal");}
+function savePhase(){const name=document.getElementById("mPhaseName").value.trim();if(!name)return alert("Phase name required.");if(editingPhaseId){const p=phases.find(x=>x.id===editingPhaseId);if(p){p.name=name;p.start=document.getElementById("mPhaseStart").value;p.end=document.getElementById("mPhaseEnd").value;p.notes=document.getElementById("mPhaseNotes").value;p.deps=currentDeps.phase;logActivity(`${currentUser} edited phase "${name}"`);}}else{phases.push({id:uid(),name,start:document.getElementById("mPhaseStart").value,end:document.getElementById("mPhaseEnd").value,notes:document.getElementById("mPhaseNotes").value,open:true,deps:currentDeps.phase,tasks:[]});logActivity(`${currentUser} created phase "${name}"`);}closeModal("phaseModal");scheduleSave();renderAll();}
+function openAddTask(pid,parentTid){editingTaskCtx={pid,parentTid,tid:null};currentDeps.task=[];document.getElementById("taskModalTitle").textContent=parentTid?"Add sub-item":"Add task";["mTaskName","mNewPerson","mTaskStart","mTaskDue"].forEach(id=>document.getElementById(id).value="");document.getElementById("mTaskStatus").value="not started";document.getElementById("mTaskNotes").value="";document.getElementById("mTaskRegulatory").checked=false;document.getElementById("regNote").style.display="none";populateOwnerSelect("mTaskOwner","");populateDepSelect("taskDepSelect",null);renderDepList("taskDepList",[]);document.getElementById("taskDepWarn").style.display="none";openModal("taskModal");}
+function openEditTask(pid,tid,sid){const p=phases.find(x=>x.id===pid);if(!p)return;const t=p.tasks.find(x=>x.id===tid);if(!t)return;const item=sid?(t.subs||[]).find(s=>s.id===sid):t;if(!item)return;editingTaskCtx={pid,parentTid:sid?tid:null,tid:sid||tid};currentDeps.task=JSON.parse(JSON.stringify(item.deps||[]));document.getElementById("taskModalTitle").textContent="Edit task";document.getElementById("mTaskName").value=item.name;document.getElementById("mTaskStart").value=item.start||"";document.getElementById("mTaskDue").value=item.due||"";document.getElementById("mTaskStatus").value=item.status||"not started";document.getElementById("mTaskNotes").value=item.notes||"";document.getElementById("mNewPerson").value="";document.getElementById("mTaskRegulatory").checked=!!item.reg;document.getElementById("regNote").style.display=item.reg?"flex":"none";populateOwnerSelect("mTaskOwner",item.owner||"");populateDepSelect("taskDepSelect",sid||tid);renderDepList("taskDepList",currentDeps.task);document.getElementById("taskDepWarn").style.display="none";openModal("taskModal");}
+function populateOwnerSelect(selId,selected){const sel=document.getElementById(selId);sel.innerHTML='<option value="">Unassigned</option>';people.forEach(p=>{const o=document.createElement("option");o.value=p;o.textContent=p;o.selected=p===selected;sel.appendChild(o);});}
+function saveTask(){const name=document.getElementById("mTaskName").value.trim();if(!name)return alert("Task name required.");let owner=document.getElementById("mTaskOwner").value;const newP=document.getElementById("mNewPerson").value.trim();if(newP){owner=newP;if(!people.includes(newP))people.push(newP);}const{pid,parentTid,tid}=editingTaskCtx;const p=phases.find(x=>x.id===pid);if(!p)return;const floor=parentTid?(p.tasks.find(x=>x.id===parentTid)||{}).start||p.start||"":p.start||"";let ts=clampDate(document.getElementById("mTaskStart").value,floor);let td=clampDate(document.getElementById("mTaskDue").value,floor);if(ts&&td&&td<ts)td=ts;const isReg=document.getElementById("mTaskRegulatory").checked;const task={id:uid(),name,owner,start:ts,due:td,status:document.getElementById("mTaskStatus").value,notes:document.getElementById("mTaskNotes").value,deps:currentDeps.task,reg:isReg};if(tid){if(parentTid){const t=p.tasks.find(x=>x.id===parentTid);if(t){const s=(t.subs||[]).find(x=>x.id===tid);if(s)Object.assign(s,task);}}else{const t=p.tasks.find(x=>x.id===tid);if(t)Object.assign(t,{name:task.name,owner:task.owner,start:task.start,due:task.due,status:task.status,notes:task.notes,deps:task.deps,reg:task.reg});}logActivity(`${currentUser} edited task "${name}"`);}else if(parentTid){const t=p.tasks.find(x=>x.id===parentTid);if(t){if(!t.subs)t.subs=[];t.subs.push({...task});}logActivity(`${currentUser} created sub-item "${name}"`);}else{p.tasks.push({...task,subs:[]});logActivity(`${currentUser} created task "${name}"`);}closeModal("taskModal");scheduleSave();renderAll();}
+function computeCriticalPath(){const items={};phases.forEach(p=>{items[p.id]={id:p.id,start:p.start,end:p.end,deps:p.deps||[]};p.tasks.forEach(t=>{items[t.id]={id:t.id,start:t.start,end:t.due,deps:t.deps||[]};(t.subs||[]).forEach(s=>{items[s.id]={id:s.id,start:s.start,end:s.due,deps:s.deps||[]};});});});let maxEnd=null,maxId=null;Object.values(items).forEach(it=>{if(it.end&&(!maxEnd||it.end>maxEnd)){maxEnd=it.end;maxId=it.id;}});const critical=new Set();function walk(id){if(!id||critical.has(id))return;critical.add(id);const it=items[id];if(!it)return;(it.deps||[]).filter(d=>d.type==="FS").forEach(d=>walk(d.id));}walk(maxId);return critical;}
+function renderGantt(){const container=document.getElementById("ganttContainer");container.innerHTML="";if(!phases.length){container.innerHTML='<div class="loading-screen">No phases yet.</div>';return;}const criticalPath=computeCriticalPath();let minD=null,maxD=null;phases.forEach(p=>{if(p.start)minD=minD?Math.min(minD,new Date(p.start).getTime()):new Date(p.start).getTime();if(p.end)maxD=maxD?Math.max(maxD,new Date(p.end).getTime()):new Date(p.end).getTime();p.tasks.forEach(t=>{if(t.start)minD=minD?Math.min(minD,new Date(t.start).getTime()):new Date(t.start).getTime();if(t.due)maxD=maxD?Math.max(maxD,new Date(t.due).getTime()):new Date(t.due).getTime();(t.subs||[]).forEach(s=>{if(s.start)minD=minD?Math.min(minD,new Date(s.start).getTime()):new Date(s.start).getTime();if(s.due)maxD=maxD?Math.max(maxD,new Date(s.due).getTime()):new Date(s.due).getTime();});});});if(!minD)return;const pStart=new Date(minD);const pEnd=new Date(maxD||minD);const totalDays=(pEnd-pStart)/86400000||1;const LABEL_W=170;const wrap=document.createElement("div");wrap.className="gantt-wrap";function pct(d){if(!d)return 0;return((new Date(d)-pStart)/86400000)/totalDays*100;}const todayStr=new Date().toISOString().slice(0,10);const hRow=document.createElement("div");hRow.className="gantt-row";hRow.style.gridTemplateColumns=LABEL_W+"px 1fr";hRow.style.marginBottom="4px";const hLbl=document.createElement("div");const hArea=document.createElement("div");hArea.className="gc-header-area";hArea.style.position="relative";let cur=new Date(pStart.getFullYear(),pStart.getMonth(),1);while(cur<=pEnd){const pp=pct(cur.toISOString().slice(0,10));const sep=document.createElement("div");sep.className="gc-month-sep";sep.style.left=pp+"%";hArea.appendChild(sep);const lbl=document.createElement("div");lbl.className="gc-month-lbl";lbl.style.left=(pp+0.3)+"%";lbl.textContent=cur.toLocaleString("pl",{month:"short"})+" '"+cur.getFullYear().toString().slice(2);hArea.appendChild(lbl);cur=new Date(cur.getFullYear(),cur.getMonth()+1,1);}const todayHdr=document.createElement("div");todayHdr.className="gc-today";todayHdr.style.left=pct(todayStr)+"%";hArea.appendChild(todayHdr);hRow.appendChild(hLbl);hRow.appendChild(hArea);wrap.appendChild(hRow);function addRow(label,lblClass,barCls,start,end,rowH,barTop,barH,rowId){const row=document.createElement("div");row.className="gantt-row";row.style.gridTemplateColumns=LABEL_W+"px 1fr";row.style.marginBottom="2px";const lbl=document.createElement("div");lbl.className="gc-label "+lblClass;lbl.textContent=label;lbl.title=label;const area=document.createElement("div");area.className="gc-bar-area";area.style.position="relative";area.style.height=rowH+"px";if(start&&end){const bar=document.createElement("div");bar.className="gc-bar "+barCls;const l=pct(start),r=pct(end);bar.style.left=l+"%";bar.style.width=Math.max(0.4,r-l)+"%";bar.style.top=barTop+"px";bar.style.height=barH+"px";bar.dataset.itemId=rowId;area.appendChild(bar);}const tl=document.createElement("div");tl.className="gc-today";tl.style.left=pct(todayStr)+"%";area.appendChild(tl);row.appendChild(lbl);row.appendChild(area);wrap.appendChild(row);return{row,area};}phases.forEach(p=>{addRow(p.name,"gc-label phase-lbl","gc-phase-bar",p.start,p.end,22,3,16,p.id);p.tasks.forEach(t=>{const isCrit=criticalPath.has(t.id);const tc=isCrit?"gc-task-critical":t.reg?"gc-task-regulatory":t.status==="complete"?"gc-task-complete":t.status==="in progress"?"gc-task-progress":"gc-task-notstarted";addRow(t.name,"gc-label"+(isCrit?" cp-lbl":""),"gc-bar "+tc,t.start,t.due,22,3,16,t.id);(t.subs||[]).forEach(s=>{const sc=s.reg?"gc-task-regulatory":s.status==="complete"?"gc-task-complete":s.status==="in progress"?"gc-task-progress":"gc-task-notstarted";addRow(s.name,"gc-label sub-lbl","gc-bar gc-sub-bar "+sc,s.start,s.due,22,5,12,s.id);});});const sp=document.createElement("div");sp.style.height="5px";wrap.appendChild(sp);});container.appendChild(wrap);requestAnimationFrame(()=>{const wrapRect=wrap.getBoundingClientRect();const barInfoMap={};wrap.querySelectorAll(".gc-bar[data-item-id]").forEach(bar=>{const id=parseInt(bar.dataset.itemId);if(!id)return;const r=bar.getBoundingClientRect();barInfoMap[id]={xLeft:r.left-wrapRect.left,xRight:r.right-wrapRect.left,yMid:r.top-wrapRect.top+r.height/2};});const svg=document.createElementNS("http://www.w3.org/2000/svg","svg");svg.style.cssText="position:absolute;top:0;left:0;pointer-events:none;overflow:visible";svg.setAttribute("width","100%");svg.setAttribute("height",wrap.offsetHeight+"px");svg.innerHTML=`<defs><marker id="depArrowFS" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M1 1L7 4L1 7" fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-linecap="round"/></marker><marker id="depArrowSS" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M1 1L7 4L1 7" fill="none" stroke="#378ADD" stroke-width="1.5" stroke-linecap="round"/></marker></defs>`;const allDeps=[];phases.forEach(p=>{(p.deps||[]).forEach(d=>allDeps.push({fromId:d.id,toId:p.id,type:d.type}));p.tasks.forEach(t=>{(t.deps||[]).forEach(d=>allDeps.push({fromId:d.id,toId:t.id,type:d.type}));(t.subs||[]).forEach(s=>{(s.deps||[]).forEach(d=>allDeps.push({fromId:d.id,toId:s.id,type:d.type}));});});});allDeps.forEach(dep=>{const from=barInfoMap[dep.fromId];const to=barInfoMap[dep.toId];if(!from||!to)return;const x1=dep.type==="FS"?from.xRight:from.xLeft;const y1=from.yMid;const x2=to.xLeft;const y2=to.yMid;const bend=Math.max(12,Math.abs(x2-x1)*0.38);const path=document.createElementNS("http://www.w3.org/2000/svg","path");path.setAttribute("d",`M${x1},${y1} C${x1+bend},${y1} ${x2-bend},${y2} ${x2},${y2}`);path.setAttribute("fill","none");path.setAttribute("stroke",dep.type==="FS"?"var(--accent)":"#378ADD");path.setAttribute("stroke-width","1.5");path.setAttribute("opacity","0.65");path.setAttribute("marker-end",`url(#depArrow${dep.type})`);if(dep.type==="SS")path.setAttribute("stroke-dasharray","4 3");svg.appendChild(path);});wrap.style.position="relative";wrap.appendChild(svg);});}
+function renderSwimlane(){const c=document.getElementById("swimlaneContainer");c.innerHTML="";const byOwner={};phases.forEach(p=>{p.tasks.forEach(t=>{const o=t.owner||"Unassigned";if(!byOwner[o])byOwner[o]=[];byOwner[o].push({name:t.name,phase:p.name,due:t.due,status:t.status,id:t.id,reg:t.reg});(t.subs||[]).forEach(s=>{const so=s.owner||t.owner||"Unassigned";if(!byOwner[so])byOwner[so]=[];byOwner[so].push({name:s.name,phase:p.name+" / "+t.name,due:s.due,status:s.status,id:s.id,isSub:true,reg:s.reg});});});});if(!Object.keys(byOwner).length){c.innerHTML='<div class="loading-screen">No tasks with owners yet.</div>';return;}function initials(n){return n.split(" ").map(w=>w[0]||"").join("").slice(0,2).toUpperCase();}function swBadge(s){const m={"complete":"sw-complete","in progress":"sw-progress","not started":"sw-notstarted","blocked":"sw-blocked"};return`<span class="sw-badge ${m[s]||"sw-notstarted"}">${s}</span>`;}Object.entries(byOwner).sort((a,b)=>a[0].localeCompare(b[0])).forEach(([owner,tasks])=>{const lane=document.createElement("div");lane.className="sw-lane";lane.innerHTML=`<div class="sw-lane-header"><div class="sw-avatar">${initials(owner)}</div><div class="sw-owner-name">${escH(owner)}</div><span style="font-size:11px;color:var(--color-text-secondary)">${tasks.length} tasks</span></div>`;const tw=document.createElement("div");tw.className="sw-tasks";tasks.forEach(t=>{const card=document.createElement("div");card.className="sw-task";card.onclick=()=>openDetail(t.id);card.innerHTML=`<div class="sw-task-name">${t.isSub?'<i class="ti ti-corner-down-right" style="font-size:10px"></i> ':""} ${t.reg?'<i class="ti ti-gavel" style="font-size:10px;color:#b45309"></i> ':""} ${escH(t.name)}</div><div class="sw-task-phase">${escH(t.phase)}</div><div class="sw-task-footer">${swBadge(t.status)}<span class="sw-date">${t.due||""}</span></div>`;tw.appendChild(card);});lane.appendChild(tw);c.appendChild(lane);});}
+let dragCtx=null;
+function clearDragStyles(){document.querySelectorAll(".dragging,.drag-over-top,.drag-over-bottom").forEach(el=>el.classList.remove("dragging","drag-over-top","drag-over-bottom"));}
+document.addEventListener("DOMContentLoaded",()=>{
+  const pc=document.getElementById("phasesContainer");
+  pc.addEventListener("dragstart",e=>{const handle=e.target.closest(".drag-handle");if(!handle)return;e.stopPropagation();if(handle.dataset.dragPhase){dragCtx={type:"phase",id:parseInt(handle.dataset.dragPhase)};handle.closest(".phase")?.classList.add("dragging");}else if(handle.dataset.dragTask){dragCtx={type:"task",id:parseInt(handle.dataset.dragTask),pid:parseInt(handle.dataset.dragPid)};handle.closest(".task-row")?.classList.add("dragging");}else if(handle.dataset.dragSub){dragCtx={type:"sub",id:parseInt(handle.dataset.dragSub),pid:parseInt(handle.dataset.dragPid),tid:parseInt(handle.dataset.dragTid)};handle.closest(".task-row")?.classList.add("dragging");}e.dataTransfer.effectAllowed="move";e.dataTransfer.setData("text/plain","drag");});
+  pc.addEventListener("dragend",()=>{clearDragStyles();dragCtx=null;});
+  pc.addEventListener("dragover",e=>{e.preventDefault();if(!dragCtx)return;clearDragStyles();if(dragCtx.type==="phase"){const t=e.target.closest(".phase");if(!t||parseInt(t.dataset.phaseId)===dragCtx.id)return;const r=t.getBoundingClientRect();t.classList.add(e.clientY<r.top+r.height/2?"drag-over-top":"drag-over-bottom");}else if(dragCtx.type==="task"){const t=e.target.closest(".task-row:not(.sub)");if(!t||parseInt(t.dataset.tid)===dragCtx.id||parseInt(t.dataset.pid)!==dragCtx.pid)return;const r=t.getBoundingClientRect();t.classList.add(e.clientY<r.top+r.height/2?"drag-over-top":"drag-over-bottom");}else if(dragCtx.type==="sub"){const t=e.target.closest(".task-row.sub");if(!t||parseInt(t.dataset.sid)===dragCtx.id||parseInt(t.dataset.tid)!==dragCtx.tid)return;const r=t.getBoundingClientRect();t.classList.add(e.clientY<r.top+r.height/2?"drag-over-top":"drag-over-bottom");}});
+  pc.addEventListener("drop",e=>{e.preventDefault();if(!dragCtx)return;if(dragCtx.type==="phase"){const t=e.target.closest(".phase");if(!t)return;const tid=parseInt(t.dataset.phaseId);if(tid===dragCtx.id)return;const r=t.getBoundingClientRect();const before=e.clientY<r.top+r.height/2;const fi=phases.findIndex(p=>p.id===dragCtx.id);const[item]=phases.splice(fi,1);const ti=phases.findIndex(p=>p.id===tid);phases.splice(before?ti:ti+1,0,item);logActivity(`${currentUser} reordered phases`);}else if(dragCtx.type==="task"){const t=e.target.closest(".task-row:not(.sub)");if(!t)return;const ttid=parseInt(t.dataset.tid);if(ttid===dragCtx.id)return;const p=phases.find(x=>x.id===dragCtx.pid);if(!p)return;const r=t.getBoundingClientRect();const before=e.clientY<r.top+r.height/2;const fi=p.tasks.findIndex(x=>x.id===dragCtx.id);const[item]=p.tasks.splice(fi,1);const ti=p.tasks.findIndex(x=>x.id===ttid);p.tasks.splice(before?ti:ti+1,0,item);logActivity(`${currentUser} reordered tasks`);}else if(dragCtx.type==="sub"){const t=e.target.closest(".task-row.sub");if(!t)return;const tsid=parseInt(t.dataset.sid);if(tsid===dragCtx.id)return;const p=phases.find(x=>x.id===dragCtx.pid);if(!p)return;const task=p.tasks.find(x=>x.id===dragCtx.tid);if(!task||!task.subs)return;const r=t.getBoundingClientRect();const before=e.clientY<r.top+r.height/2;const fi=task.subs.findIndex(s=>s.id===dragCtx.id);const[item]=task.subs.splice(fi,1);const ti=task.subs.findIndex(s=>s.id===tsid);task.subs.splice(before?ti:ti+1,0,item);logActivity(`${currentUser} reordered sub-items`);}clearDragStyles();dragCtx=null;scheduleSave();renderAll();});
+});
+function openModal(id){document.getElementById(id).classList.add("open");}
+function closeModal(id){document.getElementById(id).classList.remove("open");}
+document.addEventListener("DOMContentLoaded",()=>{
+  document.querySelectorAll(".modal-overlay").forEach(el=>{el.addEventListener("click",function(e){if(e.target===this)this.classList.remove("open");});});
+  ["mPhaseStart","mPhaseEnd"].forEach(id=>{const el=document.getElementById(id);if(el)el.addEventListener("change",()=>checkDepWarning("phase","phaseDepWarn"));});
+  ["mTaskStart","mTaskDue"].forEach(id=>{const el=document.getElementById(id);if(el)el.addEventListener("change",()=>checkDepWarning("task","taskDepWarn"));});
+  const regChk=document.getElementById("mTaskRegulatory");if(regChk)regChk.addEventListener("change",function(){document.getElementById("regNote").style.display=this.checked?"flex":"none";});
+});
+setTimeout(()=>{if(appInitialised)loadCommentCounts();},2000);
+</script>
+</body>
+</html>
